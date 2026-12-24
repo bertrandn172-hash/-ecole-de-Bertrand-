@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÉCOLE DE BERTRAND</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#f2f5f9;color:#14213d}
+header{background:#0b3d91;color:#fff;padding:20px;text-align:center}
+h1{margin:0;font-size:22px}
+main{padding:16px}
+button{display:block;width:100%;margin:8px 0;padding:16px;border:0;border-radius:12px;background:#fff;font-size:17px;text-align:left;box-shadow:0 1px 4px #0002;color:#14213d}
+.retour{background:#0b3d91;color:#fff;text-align:center}
+</style>
+</head>
+<body>
+<header><h1>ÉCOLE DE BERTRAND</h1><p>Séries scientifiques du Burkina Faso</p></header>
+<main id="zone"></main>
+<script>
+const classes = ["Seconde C","Première C","Première D","Terminale C","Terminale D"];
+const matieres = ["Mathématiques","Physique-Chimie","SVT","Français","Anglais","Histoire-Géographie","Philosophie"];
+const zone = document.getElementById("zone");
+
+function bouton(texte, action, style){
+  const b = document.createElement("button");
+  b.textContent = texte;
+  b.onclick = action;
+  if(style) b.className = style;
+  zone.appendChild(b);
+}
+function titre(texte){
+  zone.innerHTML = "";
+  const h = document.createElement("h2");
+  h.textContent = texte;
+  zone.appendChild(h);
+}
+function accueil(){
+  titre("Choisis ta classe");
+  classes.forEach(c => bouton(c, () => voirClasse(c)));
+}
+function voirClasse(c){
+  titre(c);
+  matieres.forEach(m => bouton(m, () => voirMatiere(c, m)));
+  bouton("Retour", accueil, "retour");
+}
+function voirMatiere(c, m){
+  titre(m + " - " + c);
+  const p = document.createElement("p");
+  p.textContent = "Les cours arrivent bientôt.";
+  zone.appendChild(p);
+  bouton("Retour", () => voirClasse(c), "retour");
+}
+accueil();
+</script>
+</body>
+</html>
