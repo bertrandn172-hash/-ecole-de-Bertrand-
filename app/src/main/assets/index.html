@@ -5,20 +5,877 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ÉCOLE DE BERTRAND</title>
 <style>
-body{margin:0;font-family:sans-serif;background:#f2f5f9;color:#14213d}
-header{background:#0b3d91;color:#fff;padding:20px;text-align:center}
-h1{margin:0;font-size:22px}
+:root{color-scheme:light}
+body{margin:0;font-family:sans-serif;background:#f2f5f9;color:#14213d;line-height:1.6}
+header{background:#0b3d91;color:#fff;padding:14px;text-align:center}
+h1{margin:0;font-size:22px}header p{margin:4px 0}
 main{padding:16px}
+h2{font-size:21px;line-height:1.3}
+h4{color:#0b3d91;margin-bottom:4px}
+h3{font-size:18px;color:#0b3d91;border-bottom:2px solid #0b3d91;margin-top:28px}
 button{display:block;width:100%;margin:8px 0;padding:16px;border:0;border-radius:12px;background:#fff;font-size:17px;text-align:left;box-shadow:0 1px 4px #0002;color:#14213d}
 .retour{background:#0b3d91;color:#fff;text-align:center}
+.f{background:#fff;border-left:5px solid #e0a100;padding:10px 12px;margin:10px 0;overflow-x:auto}
+details{background:#fff;border-radius:10px;padding:10px 12px;margin:6px 0 18px}
+summary{color:#0b3d91;font-weight:bold}
 </style>
 </head>
 <body>
 <header><h1>ÉCOLE DE BERTRAND</h1><p>Séries scientifiques du Burkina Faso</p></header>
 <main id="zone"></main>
+
+<template id="ch1">
+<p><b>Objectifs :</b> reconnaître les nombres, calculer avec les fractions, puissances et racines, développer, factoriser, utiliser la valeur absolue, les intervalles et les encadrements.</p>
+
+<h3>1. Les ensembles de nombres</h3>
+<p><b>ℕ</b>, les entiers naturels : 0, 1, 2, 3…<br>
+<b>ℤ</b>, les entiers relatifs : …, −2, −1, 0, 1, 2…<br>
+<b>𝔻</b>, les décimaux : ils s’écrivent avec un nombre fini de chiffres après la virgule (2,5 ; −0,75).<br>
+<b>ℚ</b>, les rationnels : ils s’écrivent a/b avec a et b entiers, b ≠ 0 (1/3 ; −5/7).<br>
+<b>ℝ</b>, les réels : tous les précédents, plus les irrationnels comme √2 et π.</p>
+<div class="f">ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ</div>
+<p>« ⊂ » signifie « est inclus dans ». On classe un nombre dans le plus petit ensemble qui le contient, après l’avoir simplifié. Exemple : 6/3 = 2 appartient à ℕ.</p>
+
+<h3>2. Les fractions</h3>
+<div class="f">a/b + c/d = (ad + bc)/bd<br>a/b × c/d = ac/bd<br>(a/b) ÷ (c/d) = a/b × d/c</div>
+<p>Les dénominateurs (et c, pour la division) sont non nuls. On fait d’abord les parenthèses, puis les puissances, puis × et ÷, enfin + et −.<br>
+Exemple : 1/2 + 1/3 = 3/6 + 2/6 = 5/6.</p>
+
+<h3>3. Les puissances</h3>
+<p>aⁿ est le produit de n facteurs égaux à a. Pour a et b non nuls :</p>
+<div class="f">a⁰ = 1 ; a⁻ⁿ = 1/aⁿ<br>aᵐ × aⁿ = aᵐ⁺ⁿ<br>aᵐ / aⁿ = aᵐ⁻ⁿ<br>(aᵐ)ⁿ = aᵐˣⁿ<br>(ab)ⁿ = aⁿbⁿ</div>
+<p>Exemple : 2³ × 2⁴ = 2⁷ = 128.<br><b>Notation scientifique :</b> a × 10ⁿ avec 1 ≤ a &lt; 10. Exemple : 45 000 = 4,5 × 10⁴ et 0,0032 = 3,2 × 10⁻³.</p>
+
+<h3>4. Les racines carrées</h3>
+<p>Pour a ≥ 0, √a est le nombre positif dont le carré vaut a.</p>
+<div class="f">√(ab) = √a × √b (a ≥ 0, b ≥ 0)<br>√(a/b) = √a / √b (a ≥ 0, b &gt; 0)<br>√(a²) = |a|</div>
+<p>Attention : en général √(a+b) n’est pas égal à √a + √b. Ainsi √(9+16) = 5, mais √9 + √16 = 7.<br>
+Simplifier : √12 = √(4×3) = 2√3.<br>
+Enlever la racine du dénominateur : 1/(√3 − 1) = (√3 + 1)/((√3 − 1)(√3 + 1)) = (√3 + 1)/2.</p>
+
+<h3>5. Développer et factoriser</h3>
+<p>Développer, c’est transformer un produit en somme. Factoriser, c’est l’inverse.</p>
+<div class="f">(a + b)² = a² + 2ab + b²<br>(a − b)² = a² − 2ab + b²<br>(a − b)(a + b) = a² − b²<br>k(a + b) = ka + kb</div>
+<p>Exemples : (x + 3)² = x² + 6x + 9.<br>x² − 16 = (x − 4)(x + 4).<br>5x² + 10x = 5x(x + 2).</p>
+
+<h3>6. La valeur absolue</h3>
+<p>|x| est la distance entre x et 0. Elle n’est jamais négative.</p>
+<div class="f">|x| = x si x ≥ 0 ; |x| = −x si x ≤ 0<br>Si r &gt; 0 : |x − a| = r ⇔ x = a − r ou x = a + r<br>|x − a| ≤ r ⇔ a − r ≤ x ≤ a + r</div>
+<p>Exemple : |x − 2| ≤ 5 donne −3 ≤ x ≤ 7.</p>
+
+<h3>7. Les intervalles</h3>
+<div class="f">[a ; b] : a ≤ x ≤ b<br>]a ; b[ : a &lt; x &lt; b<br>[a ; b[ : a ≤ x &lt; b<br>[a ; +∞[ : x ≥ a<br>]−∞ ; a[ : x &lt; a</div>
+<p>L’<b>intersection</b> ∩ garde les nombres communs ; la <b>réunion</b> ∪ garde ceux de l’un ou de l’autre. Exemple : [1 ; 5] ∩ [3 ; 8] = [3 ; 5] et [1 ; 5] ∪ [3 ; 8] = [1 ; 8].</p>
+
+<h3>8. Ordre et encadrements</h3>
+<p>On peut ajouter un même nombre aux deux membres d’une inégalité. Si on multiplie par un nombre <b>négatif</b>, le sens change.</p>
+<div class="f">Si a ≤ x ≤ b et c ≤ y ≤ d :<br>a + c ≤ x + y ≤ b + d<br>a − d ≤ x − y ≤ b − c</div>
+<p>On ne soustrait jamais deux inégalités membre à membre. On ne les multiplie directement que si tous les nombres sont positifs.</p>
+
+<h3>Exercices d’application</h3>
+<p>Cherche d’abord sur ton cahier, puis ouvre le corrigé.</p>
+
+<p><b>Exercice 1.</b> Donne le plus petit ensemble contenant : −7 ; 3/4 ; 1/3 ; √2 ; √49.</p>
+<details><summary>Corrigé</summary>−7 ∈ ℤ.<br>3/4 = 0,75 ∈ 𝔻.<br>1/3 = 0,333… ∈ ℚ.<br>√2 ∈ ℝ (irrationnel).<br>√49 = 7 ∈ ℕ.</details>
+
+<p><b>Exercice 2.</b> Calcule A = 2/3 + 5/6 × 3/5 et B = (2³ × 2⁻⁵) / 2⁻⁴.</p>
+<details><summary>Corrigé</summary>Multiplication d’abord : 5/6 × 3/5 = 3/6 = 1/2.<br>A = 2/3 + 1/2 = 4/6 + 3/6 = <b>7/6</b>.<br>2³ × 2⁻⁵ = 2⁻².<br>B = 2⁻² / 2⁻⁴ = 2⁻²⁺⁴ = 2² = <b>4</b>.</details>
+
+<p><b>Exercice 3.</b> Simplifie C = √50 − √18 + √8, puis écris D = 3/(√5 − √2) sans racine au dénominateur.</p>
+<details><summary>Corrigé</summary>√50 = 5√2 ; √18 = 3√2 ; √8 = 2√2.<br>C = 5√2 − 3√2 + 2√2 = <b>4√2</b>.<br>On multiplie en haut et en bas par √5 + √2 :<br>D = 3(√5 + √2)/(5 − 2) = <b>√5 + √2</b>.</details>
+
+<p><b>Exercice 4.</b> Développe E = (2x − 3)² − (x + 1)(x − 1). Factorise F = 9x² − 25 et G = (x + 2)² − (x + 2)(3x − 1).</p>
+<details><summary>Corrigé</summary>E = 4x² − 12x + 9 − (x² − 1) = <b>3x² − 12x + 10</b>.<br>F = (3x)² − 5² = <b>(3x − 5)(3x + 5)</b>.<br>G = (x + 2)[(x + 2) − (3x − 1)] = <b>(x + 2)(3 − 2x)</b>.</details>
+
+<p><b>Exercice 5.</b> Résous |x − 3| = 5 puis |2x + 1| ≤ 3.</p>
+<details><summary>Corrigé</summary>x − 3 = 5 ou x − 3 = −5, donc <b>S = {−2 ; 8}</b>.<br>−3 ≤ 2x + 1 ≤ 3<br>−4 ≤ 2x ≤ 2<br>−2 ≤ x ≤ 1, donc <b>S = [−2 ; 1]</b>.</details>
+
+<p><b>Exercice 6.</b> On a 2 ≤ x ≤ 3 et −4 ≤ y ≤ −1. Encadre x + y, x − y et xy.</p>
+<details><summary>Corrigé</summary>x + y : <b>−2 ≤ x + y ≤ 2</b>.<br>On a 1 ≤ −y ≤ 4.<br>x − y = x + (−y) : <b>3 ≤ x − y ≤ 7</b>.<br>x et −y sont positifs : 2 ≤ −xy ≤ 12.<br>En multipliant par −1 : <b>−12 ≤ xy ≤ −2</b>.</details>
+
+<p><b>Problème.</b> Calcule (1 + √2)². Déduis-en H = √(3 + 2√2) − √(3 − 2√2).</p>
+<details><summary>Corrigé</summary>(1 + √2)² = 1 + 2√2 + 2 = 3 + 2√2.<br>De même (√2 − 1)² = 3 − 2√2.<br>Comme 1 + √2 et √2 − 1 sont positifs :<br>H = (√2 + 1) − (√2 − 1) = <b>2</b>.</details>
+</template>
+
+<template id="svt1">
+<h3>I. Quelques définitions</h3>
+<p>Le mot « écologie » vient de l’allemand <i>Ökologie</i>, formé à partir des mots grecs <i>oikos</i> (case, maison, habitat) et <i>logos</i> (science, discours). Il a été créé en 1866 par le biologiste et philosophe allemand Ernst Haeckel (1834-1919), qui l’a définie comme l’étude des relations entre les organismes vivants et le monde environnant.</p>
+<p>Au sens large, l’écologie est la science qui étudie les conditions d’existence des êtres vivants et les interactions de toutes sortes entre ces êtres d’une part, et entre eux et leur milieu d’autre part.</p>
+<p>C’est une science de synthèse : elle fait appel à la géologie, à la chimie et à la physique. Elle s’est constituée avec l’éthologie (science du comportement des êtres vivants) et la bionomie (science des lois de la vie en rapport avec le milieu).</p>
+<h3>1. L’écologie</h3>
+<div class="f">L’écologie est la science de l’habitat des êtres vivants.</div>
+<h3>2. Les subdivisions de l’écologie</h3>
+<p><b>L’autoécologie</b> étudie une seule espèce : ses relations avec les facteurs de l’environnement.</p>
+<p><b>La synécologie</b> (écologie des communautés) étudie les rapports entre les populations de la biocénose (l’ensemble des êtres vivants d’un écosystème) et avec l’environnement.</p>
+<p><b>L’environnement</b> est l’ensemble des éléments biotiques et abiotiques qui entourent un individu ou une espèce, et dont certains contribuent à ses besoins. Ce sont les conditions naturelles (physiques, chimiques, biologiques) et culturelles (sociologiques) pouvant agir sur les êtres vivants et les activités humaines : eau, air, atmosphère, roches, végétaux, animaux, phénomènes et interactions.</p>
+
+<h3>II. L’importance de l’écologie</h3>
+<p><b>Connaissance du milieu.</b> Elle permet de comprendre le fonctionnement des écosystèmes et d’identifier les composantes du milieu et leurs interactions :</p>
+<div class="f"><b>Abiotiques (non vivantes)</b><br>Facteurs physiques : température, lumière, humidité.<br>Facteurs chimiques : composition de l’air, du sol et de l’eau.<br><b>Biotiques (vivantes)</b><br>Plantes chlorophylliennes, animaux, champignons, bactéries…</div>
+<p><b>Préservation et protection.</b> Elle détecte les déséquilibres causés par l’homme (pollution, déforestation), fonde les mesures de protection (parcs naturels, réserves) et favorise la conservation des espèces menacées.</p>
+<p><b>Restauration.</b> Elle guide la restauration des milieux dégradés (reboisement, réintroduction d’espèces) et propose des solutions naturelles pour rétablir l’équilibre.</p>
+<p><b>Exploitation rationnelle.</b> Elle favorise une exploitation raisonnée pour assurer la survie des générations futures.</p>
+
+<h3>III. Classification des êtres vivants</h3>
+<p><b>1. Définition.</b> Un être vivant naît, respire, se nourrit, grandit, se reproduit et meurt.</p>
+<p><b>2. Principe.</b> La systématique ou taxonomie dénombre et classe les êtres vivants en groupes appelés <b>taxons</b> (au pluriel, taxa), suivant un ordre logique. Le Suédois Carl von Linné a établi les principes de la nomenclature binominale. Chaque être vivant a un nom scientifique, suivi du nom de l’auteur de la première description, souvent abrégé.</p>
+<div class="f">1er mot : le genre, avec une <b>majuscule</b>.<br>2e mot : l’épithète spécifique, en <b>minuscule</b>.<br>En italique si imprimé, souligné si manuscrit.<br>Exemple : <i>Mangifera indica</i> L. (manguier)</div>
+<p><b>3. Niveaux de classification.</b> L’espèce est l’unité de base : des individus ayant les mêmes caractères morphologiques et physiologiques, le même mode de vie, et capables de se reproduire entre eux en donnant des descendants fertiles.</p>
+<div class="f">Règne → Embranchement → Classe → Ordre → Famille → Genre → Espèce<br>(du plus général au plus particulier)</div>
+<p>Il existe aussi des niveaux intermédiaires : sous-règne, sous-embranchement, sous-classe, sous-ordre, sous-famille, sous-genre, sous-espèce, variété, forme.</p>
+<p><b>4. Tableau de classification</b></p>
+<div class="f"><b>Niveau : homme / manguier</b><br>Règne : animal / végétal<br>Embranchement : vertébrés / spermaphytes<br>Classe : mammifères / dicotylédones<br>Ordre : primates / sapindales<br>Famille : hominidés / anacardiacées<br>Genre : <i>Homo</i> / <i>Mangifera</i><br>Espèce : <i>Homo sapiens</i> / <i>Mangifera indica</i></div>
+<p>Remarque : les classifications récentes placent l’homme dans l’embranchement des chordés, dont les vertébrés sont un sous-embranchement.</p>
+
+<h3>Exercices d’application</h3>
+<p><b>1.</b> Donne l’origine du mot « écologie » et le nom de son créateur.</p>
+<details><summary>Corrigé</summary>Des mots grecs <i>oikos</i> (habitat) et <i>logos</i> (science). Créé en 1866 par Ernst Haeckel.</details>
+<p><b>2.</b> Autoécologie ou synécologie ? a) Effet de la température sur le karité. b) Relations entre les animaux et les plantes d’une mare.</p>
+<details><summary>Corrigé</summary>a) Autoécologie : une seule espèce.<br>b) Synécologie : plusieurs populations.</details>
+<p><b>3.</b> Classe en biotique ou abiotique : lumière, bactéries, humidité, champignons, sol argileux, termites.</p>
+<details><summary>Corrigé</summary>Biotiques : bactéries, champignons, termites.<br>Abiotiques : lumière, humidité, sol argileux.</details>
+<p><b>4.</b> Corrige l’écriture : « homo Sapiens ».</p>
+<details><summary>Corrigé</summary><i>Homo sapiens</i> : majuscule au genre, minuscule à l’épithète, en italique (ou souligné à la main).</details>
+<p><b>5.</b> Range du plus général au plus particulier : famille, espèce, classe, règne, genre, ordre, embranchement.</p>
+<details><summary>Corrigé</summary>Règne, embranchement, classe, ordre, famille, genre, espèce.</details>
+</template>
+
+<template id="svt2">
+<h3>I. Les types de facteurs écologiques</h3>
+<p>Un <b>facteur écologique</b> est tout élément du milieu capable d’agir directement ou indirectement sur un être vivant, au moins pendant une phase de son développement.</p>
+<div class="f"><b>Abiotiques</b> (caractères physico-chimiques du milieu)<br>• climatiques : lumière, température, humidité, vent<br>• édaphiques (sol) : structure, texture, porosité, eau, pH, composition chimique<br><b>Biotiques</b> (interactions entre êtres vivants)<br>• intraspécifiques : compétition, coopération<br>• interspécifiques : symbiose, parasitisme, commensalisme</div>
+
+<h3>II. Les facteurs climatiques</h3>
+<h4>A. La lumière</h4>
+<p>C’est un transport d’énergie sans transport de matière. On la caractérise par :<br>• l’<b>éclairement</b> : lumière reçue par unité de surface ;<br>• la <b>nature</b> de l’éclairement : les radiations reçues ;<br>• la <b>durée</b> d’éclairement dans la journée, qui dépend de la latitude et de la saison.</p>
+<p><b>Chez les végétaux</b>, l’intensité lumineuse conditionne la photosynthèse. Un excès d’ultraviolets (plantes de montagne) a des effets négatifs. La <b>photopériode</b> est la durée d’éclairement dans un cycle de 24 h. Le <b>photopériodisme</b> est la réaction à l’alternance jour-nuit : germination, croissance, floraison.</p>
+<p><b>Chez les animaux</b>, la lumière est indispensable au fonctionnement des yeux et à la pigmentation de la peau. Elle modifie les comportements : reproduction, recherche de nourriture, migrations. Chez l’homme, les rayons solaires transforment un dérivé du cholestérol en <b>vitamine D</b>, nécessaire à la croissance et à la solidité des os.</p>
+<p>Le <b>phototropisme</b> est l’orientation d’un organisme (tige, fleur) vers la lumière. Exemple : le jeune tournesol.</p>
+<p><b>Adaptations des plantes</b><br>• Héliophiles (de soleil) : maïs, tournesol, eucalyptus, plantes du désert et de haute montagne.<br>• Sciaphiles (d’ombre) : fougères, mousses ; feuilles larges et sombres.</p>
+<p><b>Adaptations des animaux</b><br>• Diurnes (actifs le jour) : aigle, antilope.<br>• Nocturnes : hibou, chauve-souris, chat ; bonne vision de nuit.</p>
+
+<h4>B. La température</h4>
+<p>C’est le degré de chaleur ou de froid de l’atmosphère. Elle varie avec la saison, l’altitude et la latitude. On calcule sa moyenne par jour, mois ou année.</p>
+<div class="f">Amplitude thermique = moyenne du mois le plus chaud − moyenne du mois le plus froid</div>
+<p>Chez les animaux, elle agit sur le métabolisme et l’activité.<br>• <b>Poïkilothermes</b> (sang froid) : leur température varie avec celle du milieu.<br>• <b>Homéothermes</b> (sang chaud) : leur température reste constante.</p>
+
+<h4>C. L’humidité</h4>
+<p>C’est la quantité d’eau ou de vapeur d’eau dans un milieu. On la mesure avec un <b>hygromètre</b>. Dans le sol, l’eau de gravité s’écoule et s’épuise vite ; l’eau liée forme une couche autour des particules, riche en sels minéraux, et ne s’écoule pas.</p>
+<div class="f">Humidité relative : Hr = Hm / H₀ (× 100 en %)<br>Hm : vapeur d’eau présente à la température ambiante<br>H₀ : vapeur d’eau saturante à la même température</div>
+<p>Une zone est sèche si Hr &lt; 50 %. La pluviométrie dépend de la quantité d’eau et du nombre de jours de pluie.</p>
+<p>• Organismes <b>aquatiques</b> : vivent dans l’eau (poissons).<br>• <b>Hygrophiles</b> (milieux humides) : batraciens, lombric, <i>Hygrophila auriculata</i>.<br>• <b>Mésophiles</b> (humidité modérée) : arachide.<br>• <b>Xérophiles</b> (milieux secs) : <i>Balanites aegyptiaca</i> (dattier du désert), dromadaire.</p>
+<p><b>Résister à la sécheresse</b> : certains insectes stockent l’eau ; l’<b>anhydrobiose</b> puis la <b>reviviscence</b> permettent de reprendre vie après une déshydratation (mousses, lichens, nématodes) ; d’autres réduisent les pertes d’eau. Le dromadaire produit peu d’urine et reste longtemps sans boire.</p>
+
+<h4>D. Le vent</h4>
+<p>Il favorise la pollinisation et la dispersion des graines, des spores et de certains insectes. Il augmente l’évaporation, donc dessèche, modifie la température et entraîne la chute des feuilles.</p>
+
+<h3>III. Les facteurs édaphiques</h3>
+<p>Ce sont les propriétés physico-chimiques du sol. Ils influencent la vie et la répartition des plantes et des animaux.</p>
+<p><b>Structure</b> : manière dont les particules solides sont agencées.<br>• particulaire : particules dispersées ;<br>• concrétionnée : particules colloïdales cimentées (ions calcium, magnésium) ;<br>• construite : par l’action des êtres vivants et de l’humus.</p>
+<p><b>Texture</b> : proportions des particules selon leur taille (analyse granulométrique).</p>
+<div class="f">Argile : moins de 2 µm<br>Limon : 2 à 20 µm<br>Sable fin : 20 µm à 0,2 mm<br>Sable grossier : 0,2 à 2 mm<br>Graviers : 2 mm à 2 cm<br>Cailloux, pierres, blocs : plus de 2 cm</div>
+<p><b>Porosité</b> = volume des vides / volume total. Elle permet la circulation de l’air et de l’eau. Un sol compact est mal aéré.</p>
+<p><b>pH</b> : mesure liée à la concentration en ions H⁺. Acide : pH &lt; 7 ; neutre : 7 ; basique : pH &gt; 7.</p>
+<p><b>Salinité</b> : teneur en sels minéraux, nécessaires à la nutrition. Les plantes <b>halophiles</b> aiment les sols salés, les <b>calcicoles</b> les sols calcaires.</p>
+<p><b>Action du sol.</b> Un sol compact est imperméable et difficile à pénétrer par les racines. Un sol grumeleux est perméable et facile à travailler. Un sol particulaire retient mal l’eau. Les lichens peuvent coloniser les roches nues. Le sol agit sur les animaux indirectement (leur alimentation vient des plantes) et directement (un sol compact gêne ceux qui y vivent).</p>
+
+<h3>IV. Les facteurs hydrographiques (milieu aquatique)</h3>
+<p><b>Lumière</b> : la zone <b>photique</b>, en surface, est éclairée ; la zone <b>aphotique</b>, en profondeur, est obscure. Le phytoplancton vit en zone photique pour la photosynthèse ; il est à la base de la chaîne alimentaire.</p>
+<p><b>Mouvements de l’eau</b> : courants, vagues (agitation de surface), marées (attraction de la Lune et du Soleil). Ils influencent la température, l’oxygène et la circulation des minéraux.</p>
+<p><b>Turbidité</b> : présence de particules en suspension, l’inverse de la transparence. On la mesure au turbidimètre ou au disque de Secchi. Des poissons produisent un mucus qui capte les particules.</p>
+<p><b>Densité</b> : masse par unité de volume ; elle dépend des substances dissoutes et de la température. Elle est maximale à <b>4 °C</b> pour l’eau pure. Elle aide à flotter. Adaptations : systèmes de flottaison, forme hydrodynamique.</p>
+
+<h3>V. Les facteurs biotiques : relations intraspécifiques</h3>
+<p>Elles naissent de la cohabitation d’au moins deux individus de la même espèce.</p>
+<h4>A. La communication</h4>
+<p>Un signal (stimulus) émis par un animal modifie le comportement ou la physiologie d’un autre de la même espèce.</p>
+<div class="f"><b>Chimique</b> : par des phéromones, substances libérées dans le milieu (attirer un partenaire, alerter, marquer le territoire avec urines et crottes).<br><b>Gestuelle</b> : gestes perçus par la vue (singes).<br><b>Sonore</b> : grognements, cris, chants.<br><b>Visuelle</b> : parades et figures d’intimidation (chiens, loups).</div>
+<p><b>Rôles</b> : la vie sociale (partager la nourriture, guider vers sa source, fuir les prédateurs, se répartir les tâches, comme chez les abeilles) et la sauvegarde de l’espèce (des signaux propres à chaque espèce limitent les croisements entre espèces).</p>
+<h4>B. La compétition</h4>
+<p>Concurrence entre individus pour une ressource vitale : nourriture, territoire, femelles, rang social. Elle participe à la sélection naturelle.</p>
+<p><b>Alimentaire</b> : quand la nourriture manque. Réponses : émigration, élargissement du régime (un prédateur mange des charognes), hiérarchie (les dominants se servent d’abord), cannibalisme.</p>
+<p><b>Territoriale</b><br>• <b>Domaine vital</b> : lieu fréquenté pour manger, boire, chasser, se cacher, dormir.<br>• <b>Niche écologique</b> : place d’une espèce dans un milieu (réseau alimentaire, habitat, adaptations, activité et comportement).<br>• <b>Territoire</b> : lieu qu’un individu, un couple ou un groupe se réserve à l’intérieur de sa niche.</p>
+
+<p><b>Compétition pour les femelles.</b> En période de reproduction, les mâles se disputent les femelles ; chez les ruminants, le mâle dominant choisit en premier, comme le coq dans un poulailler. Certains oiseaux font des <b>parades nuptiales</b> et la femelle choisit son partenaire. Certains couples restent monogames toute leur vie.</p>
+<p><b>Compétition pour le rang social.</b> La <b>hiérarchie</b> donne à chacun un rang. Elle suppose que les membres du groupe se reconnaissent et se souviennent du rang qu’ils occupent. Le rang dépend de la force physique (taille, poids), de la combativité, de l’ancienneté et de l’expérience.</p>
+<h4>C. L’union</h4>
+<p><b>Groupements non sociaux (foules)</b> : rassemblements généralement temporaires, dus à un facteur physique ou alimentaire. Exemples : papillons autour d’une lampe (si on l’enlève, ils se dispersent), chauves-souris ou grenouilles réunies pour hiberner, herbivores et carnivores attirés autour d’une végétation.</p>
+<p><b>Groupements sociaux</b><br>• <b>Élémentaires</b> (faible cohésion) : le rapprochement est dû à des stimuli (chimiques, visuels, olfactifs), sans comportements élaborés.<br>• <b>Sociétés vraies</b> (forte cohésion) : fourmis, abeilles, termites, oiseaux, mammifères dont l’homme. La hiérarchie y coordonne l’activité des individus.</p>
+
+<h3>VI. Les relations interspécifiques</h3>
+<p>Ce sont les relations entre individus d’espèces <b>différentes</b>.</p>
+<h4>A. Le parasitisme</h4>
+<p>Relation d’exploitation : le <b>parasite</b> vit aux dépens d’un autre être vivant, l’<b>hôte</b>.</p>
+<div class="f"><b>Obligatoire</b> : ne peut vivre sans son hôte (virus).<br><b>Facultatif</b> : peut le quitter et vivre librement un temps (puces).<br><b>Ectoparasites</b> : à la surface de l’hôte (poux, puces, tiques).<br><b>Endoparasites</b> : à l’intérieur de l’hôte (ténia).</div>
+<p><b>Chez les végétaux</b><br>• Parasites complets : prélèvent l’eau, les sels minéraux et la matière organique (sève élaborée). Ex. : cuscute, orobanches.<br>• Hémiparasites : prélèvent seulement l’eau et les sels minéraux. Ex. : <i>Striga</i>, <i>Tapinanthus</i>.</p>
+<p>Les parasites sont en général plus petits et plus nombreux que leurs hôtes.</p>
+<p><b>Mécanisme.</b> Le parasite est spécifique : il recherche un hôte qui lui offre les conditions nécessaires à son développement et à sa reproduction. Il se fixe à sa surface ou à l’intérieur et y puise sa nourriture. Par sa présence et ses sécrétions, il affaiblit l’hôte et peut augmenter sa mortalité.</p>
+<h4>B. La prédation</h4>
+<p>Un <b>prédateur</b> capture, tue et mange un être vivant d’une autre espèce, la <b>proie</b>.<br>1. Identification de la proie par les sens (surtout l’odorat).<br>2. Camouflage et approche jusqu’à la distance d’attaque.<br>3. Chasse et capture, puis consommation.</p>
+<p>Remarque : des <b>plantes carnivores</b>, sur des sols pauvres et acides, complètent leur alimentation en azote en capturant de petites proies.</p>
+<h4>C. La symbiose</h4>
+<p>Association durable, obligatoire et à <b>bénéfices réciproques</b>.</p>
+<p>• <b>Lichens</b> (algue + champignon) : le champignon absorbe l’eau et les sels minéraux et protège l’algue contre la sécheresse ; l’algue, chlorophyllienne, fabrique de la matière organique qu’elle partage.<br>• <b>Mycorhizes</b> (champignon + racines) ; du grec <i>mukês</i>, champignon, et <i>rhiza</i>, racine.<br>• <b>Nodosités des légumineuses</b> : des bactéries y fixent l’azote de l’air. La plante pousse sans engrais azoté et enrichit le sol.<br>• <b>Lapin et micro-organismes</b> de l’intestin (dont <i>Trichomonas</i>) : ils dégradent la cellulose en glucose, partagé avec l’hôte.</p>
+
+<p><b>Remarque : le mutualisme.</b> On emploie ce terme quand les deux partenaires peuvent vivre séparément, mais tirent chacun un avantage de la relation : protection, nourriture, pollinisation, dispersion. Ex. : des mammifères et des oiseaux mangent des fruits et dispersent les graines.</p>
+<h4>D. Le commensalisme</h4>
+<p>Une espèce, le <b>commensal</b>, profite de l’autre (nourriture, abri) sans lui nuire et sans lui apporter d’avantage. Ex. : de petits crabes s’abritent dans la coquille de mollusques et prennent une partie de leur nourriture.</p>
+<p>La <b>phorésie</b> est le transport d’un petit organisme par un plus grand. Ex. : les balanes (petits crustacés) transportées par les baleines.</p>
+<h4>E. La coopération</h4>
+<p>Association de deux espèces, avantageuse pour les deux mais <b>non indispensable</b>. Ex. : des hérons et d’autres oiseaux nichent ensemble et se défendent mieux contre les prédateurs.</p>
+<h4>F. La compétition interspécifique</h4>
+<p>Des êtres d’espèces différentes se disputent une même ressource insuffisante : nourriture, territoire, lieux de nidification. Certains partent ailleurs. Chez les plantes, les mauvaises herbes concurrencent les cultures, et les grandes plantes privent les petites de lumière.</p>
+<h4>G. L’épiphytisme</h4>
+<p>Un végétal se fixe sur un autre <b>sans le parasiter</b> : il ne lui prend ni sève brute ni sève élaborée. Ex. : des fougères (<i>Nephrolepis</i>) sur le palmier à huile ; des algues et des lichens sur les troncs.<br>Le figuier étrangleur commence en épiphyte, mais sa croissance rapide finit par étouffer son support.</p>
+<h4>H. L’amensalisme</h4>
+<p>Une espèce est inhibée ou éliminée par une autre qui libère une substance toxique. On parle aussi d’antibiose, et d’<b>allélopathie</b> chez les végétaux. Ex. : la piloselle produit une substance qui empêche la germination de plantes annuelles.</p>
+
+<h3>Conclusion</h3>
+<p>Les facteurs écologiques sont multiples. Leur action sur les êtres vivants est déterminante : elle décide s’ils peuvent vivre et se développer dans un milieu donné.</p>
+
+<h3>Exercices d’application</h3>
+<p><b>1.</b> Classe : vent, parasitisme, pH, température, compétition, texture.</p>
+<details><summary>Corrigé</summary>Climatiques : vent, température.<br>Édaphiques : pH, texture.<br>Biotiques : parasitisme, compétition.</details>
+<p><b>2.</b> Calcule Hr si Hm = 12 g/m³ et H₀ = 30 g/m³. La zone est-elle sèche ?</p>
+<details><summary>Corrigé</summary>Hr = 12 / 30 × 100 = <b>40 %</b>. Hr &lt; 50 % : la zone est sèche.</details>
+<p><b>3.</b> Mois le plus chaud : 33 °C ; le plus froid : 24 °C. Calcule l’amplitude thermique.</p>
+<details><summary>Corrigé</summary>33 − 24 = <b>9 °C</b>.</details>
+<p><b>4.</b> Différencie photopériodisme et phototropisme.</p>
+<details><summary>Corrigé</summary>Photopériodisme : réaction à la durée du jour. Phototropisme : orientation vers la lumière.</details>
+<p><b>5.</b> Classe une particule de 10 µm et une de 1 mm.</p>
+<details><summary>Corrigé</summary>10 µm : limon. 1 mm : sable grossier.</details>
+<p><b>6.</b> Parasitisme, prédation ou symbiose ? a) Tique sur un bœuf. b) Lion et antilope. c) Arachide et bactéries des nodosités.</p>
+<details><summary>Corrigé</summary>a) Parasitisme. b) Prédation. c) Symbiose.</details>
+<p><b>7.</b> Quelle différence y a-t-il entre la cuscute et le <i>Striga</i> ?</p>
+<details><summary>Corrigé</summary>La cuscute est un parasite complet (sève élaborée) ; le <i>Striga</i> est un hémiparasite (eau et sels minéraux).</details>
+<p><b>8.</b> Coopération ou symbiose : quelle est la différence ?</p>
+<details><summary>Corrigé</summary>Les deux profitent aux partenaires. La symbiose est obligatoire ; la coopération ne l’est pas.</details>
+<p><b>9.</b> Nomme la relation : a) Fougère sur un palmier. b) Piloselle et plantes voisines. c) Balanes sur une baleine.</p>
+<details><summary>Corrigé</summary>a) Épiphytisme. b) Amensalisme (allélopathie). c) Phorésie.</details>
+</template>
+
+<template id="svt3">
+<h3>I. Dynamique des populations animales</h3>
+<p>C’est la <b>variation</b> de l’effectif d’un groupe d’animaux vers un équilibre, généralement instable à cause de la <b>natalité</b>, de la <b>mortalité</b>, de l’<b>immigration</b> (arrivées) et de l’<b>émigration</b> (départs).</p>
+<div class="f">X<sub>t+1</sub> = X<sub>t</sub> + N − M + I − E<br>X<sub>t</sub> : effectif à l’instant t ; N : naissances ; M : morts ; I : immigrants ; E : émigrants</div>
+<h3>II. La croissance</h3>
+<p>C’est l’augmentation de l’effectif d’une population dans un intervalle de temps.</p>
+<h4>A. Taux de natalité (Tn)</h4>
+<p>Nombre de naissances pour 1000 individus et par an.</p>
+<div class="f">Tn = n / (T × N) × 1000<br>n : naissances ; T : durée en années ; N : effectif total</div>
+<p>La <b>natalité théorique</b> (potentielle) s’exprimerait dans des conditions très favorables, par exemple un couple qui colonise un habitat nouveau et illimité. La <b>natalité réelle</b> est toujours nettement inférieure.</p>
+<p><b>Exemple.</b> 7000 habitants, 700 naissances du 1er janvier 2005 au 1er janvier 2010.<br>Tn = 700 / (5 × 7000) × 1000 = <b>20 ‰</b>.</p>
+<h4>B. Taux de mortalité (Tm)</h4>
+<p>Nombre de décès pour 1000 individus et par an.</p>
+<div class="f">Tm = m / (T × N) × 1000</div>
+<p><b>Exemple (Wako).</b> 7000 habitants, 525 décès de 2015 à 2020.<br>Tm = 525 / (5 × 7000) × 1000 = <b>15 ‰</b>.</p>
+<h4>C. Taux de croissance (Tc)</h4>
+<div class="f">Tc = Tn − Tm = 20 − 15 = 5 ‰</div>
+<h3>III. La courbe de croissance</h3>
+<p>Elle représente l’évolution de l’effectif en fonction du temps.</p><svg viewBox="0 0 340 212" style="width:100%;background:#fff;border-radius:10px;font-size:10px" fill="#14213d"><line x1="35" y1="180" x2="330" y2="180" stroke="#667" /><line x1="35" y1="180" x2="35" y2="12" stroke="#667" /><text x="330" y="207" text-anchor="end">Temps (années)</text><text x="5" y="9" text-anchor="start">Effectif</text><text x="30" y="183" text-anchor="end">0</text><line x1="32" y1="180" x2="35" y2="180" stroke="#667" /><text x="30" y="156" text-anchor="end">20</text><line x1="32" y1="153" x2="35" y2="153" stroke="#667" /><text x="30" y="130" text-anchor="end">40</text><line x1="32" y1="127" x2="35" y2="127" stroke="#667" /><text x="30" y="103" text-anchor="end">60</text><line x1="32" y1="100" x2="35" y2="100" stroke="#667" /><text x="30" y="76" text-anchor="end">80</text><line x1="32" y1="73" x2="35" y2="73" stroke="#667" /><text x="30" y="50" text-anchor="end">100</text><line x1="32" y1="47" x2="35" y2="47" stroke="#667" /><text x="30" y="23" text-anchor="end">120</text><line x1="32" y1="20" x2="35" y2="20" stroke="#667" /><text x="35" y="193" text-anchor="middle">0</text><text x="71" y="193" text-anchor="middle">1</text><text x="106" y="193" text-anchor="middle">2</text><text x="142" y="193" text-anchor="middle">3</text><text x="178" y="193" text-anchor="middle">4</text><text x="213" y="193" text-anchor="middle">5</text><text x="249" y="193" text-anchor="middle">6</text><text x="284" y="193" text-anchor="middle">7</text><text x="320" y="193" text-anchor="middle">8</text><polyline fill="none" stroke="#0b3d91" stroke-width="2.5" points="35,153 71,151 106,147 142,140 178,100 213,47 249,36 284,31 320,25"/><circle cx="35" cy="153" r="2.5"/><circle cx="71" cy="151" r="2.5"/><circle cx="106" cy="147" r="2.5"/><circle cx="142" cy="140" r="2.5"/><circle cx="178" cy="100" r="2.5"/><circle cx="213" cy="47" r="2.5"/><circle cx="249" cy="36" r="2.5"/><circle cx="284" cy="31" r="2.5"/><circle cx="320" cy="25" r="2.5"/><text x="43" y="165" text-anchor="middle">A</text><line x1="35" y1="153" x2="35" y2="180" stroke="#667" stroke-dasharray="3"/><text x="150" y="152" text-anchor="middle">B</text><line x1="142" y1="140" x2="142" y2="180" stroke="#667" stroke-dasharray="3"/><text x="221" y="59" text-anchor="middle">C</text><line x1="213" y1="47" x2="213" y2="180" stroke="#667" stroke-dasharray="3"/><text x="328" y="37" text-anchor="middle">D</text><line x1="320" y1="25" x2="320" y2="180" stroke="#667" stroke-dasharray="3"/></svg>
+<p><b>Courbe logistique (en S)</b><br>• AB : croissance faible ; les individus se développent.<br>• BC : croissance forte (exponentielle) ; reproduction active.<br>• CD : stabilisation ; l’effectif augmente très peu.</p>
+<h3>IV. Les courbes de survie</h3>
+<p>Elles montrent l’importance de la mortalité au cours du temps, à partir de 100 individus nés en même temps.</p>
+<p><b>Cas 1 : drosophile</b> (<i>Drosophila melanogaster</i>). La mortalité est très faible puis brutale à la fin.</p><svg viewBox="0 0 340 212" style="width:100%;background:#fff;border-radius:10px;font-size:10px" fill="#14213d"><line x1="35" y1="180" x2="330" y2="180" stroke="#667" /><line x1="35" y1="180" x2="35" y2="12" stroke="#667" /><text x="330" y="207" text-anchor="end">Temps (jours)</text><text x="5" y="9" text-anchor="start">Effectif</text><text x="30" y="183" text-anchor="end">0</text><line x1="32" y1="180" x2="35" y2="180" stroke="#667" /><text x="30" y="151" text-anchor="end">20</text><line x1="32" y1="148" x2="35" y2="148" stroke="#667" /><text x="30" y="119" text-anchor="end">40</text><line x1="32" y1="116" x2="35" y2="116" stroke="#667" /><text x="30" y="87" text-anchor="end">60</text><line x1="32" y1="84" x2="35" y2="84" stroke="#667" /><text x="30" y="55" text-anchor="end">80</text><line x1="32" y1="52" x2="35" y2="52" stroke="#667" /><text x="30" y="23" text-anchor="end">100</text><line x1="32" y1="20" x2="35" y2="20" stroke="#667" /><text x="35" y="193" text-anchor="middle">0</text><text x="76" y="193" text-anchor="middle">4</text><text x="116" y="193" text-anchor="middle">8</text><text x="157" y="193" text-anchor="middle">12</text><text x="198" y="193" text-anchor="middle">16</text><text x="239" y="193" text-anchor="middle">20</text><text x="279" y="193" text-anchor="middle">24</text><text x="320" y="193" text-anchor="middle">28</text><polyline fill="none" stroke="#0b3d91" stroke-width="2.5" points="35,20 76,20 116,20 157,20 198,20 239,20 279,22 289,23 300,25 310,28 320,180"/><circle cx="35" cy="20" r="2.5"/><circle cx="76" cy="20" r="2.5"/><circle cx="116" cy="20" r="2.5"/><circle cx="157" cy="20" r="2.5"/><circle cx="198" cy="20" r="2.5"/><circle cx="239" cy="20" r="2.5"/><circle cx="279" cy="22" r="2.5"/><circle cx="289" cy="23" r="2.5"/><circle cx="300" cy="25" r="2.5"/><circle cx="310" cy="28" r="2.5"/><circle cx="320" cy="180" r="2.5"/></svg>
+<p><b>Cas 2 : homme.</b> La mortalité augmente avec l’âge.</p><svg viewBox="0 0 340 212" style="width:100%;background:#fff;border-radius:10px;font-size:10px" fill="#14213d"><line x1="35" y1="180" x2="330" y2="180" stroke="#667" /><line x1="35" y1="180" x2="35" y2="12" stroke="#667" /><text x="330" y="207" text-anchor="end">Temps (années)</text><text x="5" y="9" text-anchor="start">Effectif</text><text x="30" y="183" text-anchor="end">0</text><line x1="32" y1="180" x2="35" y2="180" stroke="#667" /><text x="30" y="151" text-anchor="end">20</text><line x1="32" y1="148" x2="35" y2="148" stroke="#667" /><text x="30" y="119" text-anchor="end">40</text><line x1="32" y1="116" x2="35" y2="116" stroke="#667" /><text x="30" y="87" text-anchor="end">60</text><line x1="32" y1="84" x2="35" y2="84" stroke="#667" /><text x="30" y="55" text-anchor="end">80</text><line x1="32" y1="52" x2="35" y2="52" stroke="#667" /><text x="30" y="23" text-anchor="end">100</text><line x1="32" y1="20" x2="35" y2="20" stroke="#667" /><text x="35" y="193" text-anchor="middle">0</text><text x="98" y="193" text-anchor="middle">20</text><polyline fill="none" stroke="#0b3d91" stroke-width="2.5" points="35,20 67,25 98,30 130,36 162,41 193,47 225,57 257,70 288,98 320,138"/><circle cx="35" cy="20" r="2.5"/><circle cx="67" cy="25" r="2.5"/><circle cx="98" cy="30" r="2.5"/><circle cx="130" cy="36" r="2.5"/><circle cx="162" cy="41" r="2.5"/><circle cx="193" cy="47" r="2.5"/><circle cx="225" cy="57" r="2.5"/><circle cx="257" cy="70" r="2.5"/><circle cx="288" cy="98" r="2.5"/><circle cx="320" cy="138" r="2.5"/></svg>
+<p><b>Cas 3 : hydre</b> (<i>Pelmatohydra oligactis</i>). La mortalité est régulière.</p><svg viewBox="0 0 340 212" style="width:100%;background:#fff;border-radius:10px;font-size:10px" fill="#14213d"><line x1="35" y1="180" x2="330" y2="180" stroke="#667" /><line x1="35" y1="180" x2="35" y2="12" stroke="#667" /><text x="330" y="207" text-anchor="end">Temps</text><text x="5" y="9" text-anchor="start">Effectif</text><text x="30" y="183" text-anchor="end">0</text><line x1="32" y1="180" x2="35" y2="180" stroke="#667" /><text x="30" y="151" text-anchor="end">20</text><line x1="32" y1="148" x2="35" y2="148" stroke="#667" /><text x="30" y="119" text-anchor="end">40</text><line x1="32" y1="116" x2="35" y2="116" stroke="#667" /><text x="30" y="87" text-anchor="end">60</text><line x1="32" y1="84" x2="35" y2="84" stroke="#667" /><text x="30" y="55" text-anchor="end">80</text><line x1="32" y1="52" x2="35" y2="52" stroke="#667" /><text x="30" y="23" text-anchor="end">100</text><line x1="32" y1="20" x2="35" y2="20" stroke="#667" /><text x="35" y="193" text-anchor="middle">0</text><text x="71" y="193" text-anchor="middle">200</text><text x="106" y="193" text-anchor="middle">400</text><text x="142" y="193" text-anchor="middle">600</text><text x="178" y="193" text-anchor="middle">800</text><text x="213" y="193" text-anchor="middle">1000</text><text x="249" y="193" text-anchor="middle">1200</text><text x="284" y="193" text-anchor="middle">1400</text><text x="320" y="193" text-anchor="middle">1600</text><polyline fill="none" stroke="#0b3d91" stroke-width="2.5" points="35,20 71,41 106,60 142,79 178,100 213,121 249,140 284,159 320,180"/><circle cx="35" cy="20" r="2.5"/><circle cx="71" cy="41" r="2.5"/><circle cx="106" cy="60" r="2.5"/><circle cx="142" cy="79" r="2.5"/><circle cx="178" cy="100" r="2.5"/><circle cx="213" cy="121" r="2.5"/><circle cx="249" cy="140" r="2.5"/><circle cx="284" cy="159" r="2.5"/><circle cx="320" cy="180" r="2.5"/></svg>
+<h3>V. La structure d’âge</h3>
+<p>C’est la répartition d’une population par classe d’âge et par sexe. La <b>pyramide des âges</b> réunit deux histogrammes : mâles à gauche, femelles à droite ; effectifs à l’horizontale, âges à la verticale.</p>
+<p><b>Population de buffles</b></p><svg viewBox="0 0 340 155" style="width:100%;background:#fff;border-radius:10px;font-size:10px" fill="#14213d"><text x="70" y="12" text-anchor="middle">Mâles</text><text x="270" y="12" text-anchor="middle">Femelles</text><rect x="25" y="108" width="120" height="21" fill="#6f93d6"/><rect x="195" y="108" width="125" height="21" fill="#e0a100"/><text x="170" y="122" text-anchor="middle">0-5</text><text x="30" y="122" text-anchor="start">490</text><text x="315" y="122" text-anchor="end">510</text><rect x="59" y="86" width="86" height="21" fill="#6f93d6"/><rect x="195" y="86" width="98" height="21" fill="#e0a100"/><text x="170" y="100" text-anchor="middle">5-10</text><text x="57" y="100" text-anchor="end">350</text><text x="295" y="100" text-anchor="start">400</text><rect x="108" y="64" width="37" height="21" fill="#6f93d6"/><rect x="195" y="64" width="39" height="21" fill="#e0a100"/><text x="170" y="78" text-anchor="middle">10-15</text><text x="106" y="78" text-anchor="end">150</text><text x="236" y="78" text-anchor="start">160</text><rect x="133" y="42" width="12" height="21" fill="#6f93d6"/><rect x="195" y="42" width="12" height="21" fill="#e0a100"/><text x="170" y="56" text-anchor="middle">15-20</text><text x="131" y="56" text-anchor="end">50</text><text x="209" y="56" text-anchor="start">50</text><rect x="144" y="20" width="1" height="21" fill="#6f93d6"/><rect x="195" y="20" width="2" height="21" fill="#e0a100"/><text x="170" y="34" text-anchor="middle">20-25</text><text x="142" y="34" text-anchor="end">5</text><text x="199" y="34" text-anchor="start">10</text><text x="170" y="147" text-anchor="middle">Âge (ans)</text></svg>
+<p>Les effectifs dépendent de la fécondité, de la mortalité et des migrations passées. La pyramide raconte l’histoire de la population.</p>
+<p><b>Type I, base large</b> : beaucoup de jeunes ; population en expansion.</p><svg viewBox="0 0 340 155" style="width:100%;background:#fff;border-radius:10px;font-size:10px" fill="#14213d"><text x="70" y="12" text-anchor="middle">Mâles</text><text x="270" y="12" text-anchor="middle">Femelles</text><rect x="20" y="108" width="125" height="21" fill="#6f93d6"/><rect x="195" y="108" width="125" height="21" fill="#e0a100"/><text x="170" y="122" text-anchor="middle">0-5</text><rect x="48" y="86" width="98" height="21" fill="#6f93d6"/><rect x="195" y="86" width="98" height="21" fill="#e0a100"/><text x="170" y="100" text-anchor="middle">5-10</text><rect x="75" y="64" width="70" height="21" fill="#6f93d6"/><rect x="195" y="64" width="70" height="21" fill="#e0a100"/><text x="170" y="78" text-anchor="middle">10-15</text><rect x="100" y="42" width="45" height="21" fill="#6f93d6"/><rect x="195" y="42" width="45" height="21" fill="#e0a100"/><text x="170" y="56" text-anchor="middle">15-20</text><rect x="122" y="20" width="22" height="21" fill="#6f93d6"/><rect x="195" y="20" width="22" height="21" fill="#e0a100"/><text x="170" y="34" text-anchor="middle">20-25</text><text x="170" y="147" text-anchor="middle">Âge (ans)</text></svg>
+<p><b>Type II, base et sommet presque alignés</b> : population stable.</p><svg viewBox="0 0 340 155" style="width:100%;background:#fff;border-radius:10px;font-size:10px" fill="#14213d"><text x="70" y="12" text-anchor="middle">Mâles</text><text x="270" y="12" text-anchor="middle">Femelles</text><rect x="20" y="108" width="125" height="21" fill="#6f93d6"/><rect x="195" y="108" width="125" height="21" fill="#e0a100"/><text x="170" y="122" text-anchor="middle">0-5</text><rect x="26" y="86" width="119" height="21" fill="#6f93d6"/><rect x="195" y="86" width="119" height="21" fill="#e0a100"/><text x="170" y="100" text-anchor="middle">5-10</text><rect x="32" y="64" width="112" height="21" fill="#6f93d6"/><rect x="195" y="64" width="112" height="21" fill="#e0a100"/><text x="170" y="78" text-anchor="middle">10-15</text><rect x="42" y="42" width="103" height="21" fill="#6f93d6"/><rect x="195" y="42" width="103" height="21" fill="#e0a100"/><text x="170" y="56" text-anchor="middle">15-20</text><rect x="58" y="20" width="88" height="21" fill="#6f93d6"/><rect x="195" y="20" width="88" height="21" fill="#e0a100"/><text x="170" y="34" text-anchor="middle">20-25</text><text x="170" y="147" text-anchor="middle">Âge (ans)</text></svg>
+<p><b>Type III, base étroite</b> : peu de jeunes ; population en déclin, parfois menacée d’extinction.</p><svg viewBox="0 0 340 155" style="width:100%;background:#fff;border-radius:10px;font-size:10px" fill="#14213d"><text x="70" y="12" text-anchor="middle">Mâles</text><text x="270" y="12" text-anchor="middle">Femelles</text><rect x="91" y="108" width="54" height="21" fill="#6f93d6"/><rect x="195" y="108" width="54" height="21" fill="#e0a100"/><text x="170" y="122" text-anchor="middle">0-5</text><rect x="74" y="86" width="71" height="21" fill="#6f93d6"/><rect x="195" y="86" width="71" height="21" fill="#e0a100"/><text x="170" y="100" text-anchor="middle">5-10</text><rect x="55" y="64" width="90" height="21" fill="#6f93d6"/><rect x="195" y="64" width="90" height="21" fill="#e0a100"/><text x="170" y="78" text-anchor="middle">10-15</text><rect x="36" y="42" width="109" height="21" fill="#6f93d6"/><rect x="195" y="42" width="109" height="21" fill="#e0a100"/><text x="170" y="56" text-anchor="middle">15-20</text><rect x="20" y="20" width="125" height="21" fill="#6f93d6"/><rect x="195" y="20" width="125" height="21" fill="#e0a100"/><text x="170" y="34" text-anchor="middle">20-25</text><text x="170" y="147" text-anchor="middle">Âge (ans)</text></svg>
+<h3>VI. Interprétation des graphiques</h3>
+<p><b>Courbe de croissance :</b> l’effectif finit par se stabiliser à cause de l’épuisement des ressources vitales du milieu.</p>
+<p><b>Courbes de survie</b><br>• Drosophile : presque constante, puis chute brutale ; les individus meurent vieux.<br>• Homme (<i>Homo sapiens</i>, cas 2) : faible mortalité dans l’enfance et la jeunesse, forte à la vieillesse.<br>• Hydre : diminution régulière à tous les âges.<br>• Huître (<i>Ostrea edulis</i>) : forte mortalité, surtout chez les jeunes.</p>
+<p><b>Pyramide du Burkina Faso (2014) :</b> base large, milieu moyen, sommet effilé. Beaucoup d’enfants, peu de personnes âgées : population jeune.</p>
+<p><b>Importance :</b> la courbe de croissance permet de suivre l’évolution selon les ressources et de faire des prévisions ; la courbe de survie repère l’âge le plus vulnérable ; la pyramide compare les tranches d’âge et aide à éviter les déséquilibres.</p>
+<h3>VII. Les fluctuations</h3>
+<p><b>Régulières :</b> variations de l’effectif qui reviennent au cours de l’année ou sur plusieurs années. Causes : climat, compétition, prédation. Ex. : le lynx et le lièvre (l’effectif du lynx suit celui de sa proie) ; les moustiques augmentent en période chaude et humide.</p>
+<p><b>Irrégulières :</b> variations brutales et difficiles à prévoir. Ex. : criquets migrateurs, oiseaux migrateurs, poissons des rivières. Causes : pluies, sécheresse, température, prédateurs, compétition, maladies, déboisement, pollution, surpeuplement, émigration.</p>
+<h3>VIII. La chaîne alimentaire</h3>
+<p>Suite d’êtres vivants où chacun mange le précédent et est mangé par le suivant. Ceux qui se nourrissent de la même façon forment un <b>niveau trophique</b>.</p>
+<div class="f"><b>Producteurs</b> : autotrophes (plantes chlorophylliennes).<br><b>Consommateurs</b> (hétérotrophes) : C1 herbivores ; C2 carnivores qui mangent les C1 ; C3 « super-carnivores » (ex. : loup mangeant un lynx).<br><b>Décomposeurs</b> (bactéries, champignons microscopiques) : ils rendent la matière minérale aux végétaux.</div>
+<p>Aident à la décomposition : nécrophages (cadavres), coprophages (excréments), géophages (terre).</p>
+<p>Les <b>relations trophiques</b> sont les relations de nutrition : autotrophie et hétérotrophie.</p>
+<p><b>Niche écologique :</b> la manière dont une espèce vit, se nourrit, se reproduit et interagit avec son milieu (habitat, nourriture, résistance, concurrents, cachette).</p>
+<p><b>Chaîne terrestre</b></p><svg viewBox="0 0 340 100" style="width:100%;background:#fff;border-radius:10px;font-size:10px" text-anchor="middle"><rect x="8" y="10" width="88" height="28" fill="#dde7f8" stroke="#0b3d91"/><text x="52" y="28">Karité</text><text x="111" y="29" font-size="18">→</text><rect x="126" y="10" width="88" height="28" fill="#dde7f8" stroke="#0b3d91"/><text x="170" y="28">Chenilles</text><text x="229" y="29" font-size="18">→</text><rect x="244" y="10" width="88" height="28" fill="#dde7f8" stroke="#0b3d91"/><text x="288" y="28">Oiseaux</text><text x="288" y="54" font-size="18">↓</text><rect x="120" y="62" width="212" height="28" fill="#fbeac0" stroke="#e0a100"/><text x="226" y="80">Bactéries et champignons</text></svg>
+<p><b>Chaîne aquatique</b></p><svg viewBox="0 0 340 100" style="width:100%;background:#fff;border-radius:10px;font-size:10px" text-anchor="middle"><rect x="8" y="10" width="88" height="28" fill="#dde7f8" stroke="#0b3d91"/><text x="52" y="28">Algues</text><text x="111" y="29" font-size="18">→</text><rect x="126" y="10" width="88" height="28" fill="#dde7f8" stroke="#0b3d91"/><text x="170" y="28">Zooplancton</text><text x="229" y="29" font-size="18">→</text><rect x="244" y="10" width="88" height="28" fill="#dde7f8" stroke="#0b3d91"/><text x="288" y="28">Poissons</text><text x="288" y="54" font-size="18">↓</text><rect x="120" y="62" width="212" height="28" fill="#fbeac0" stroke="#e0a100"/><text x="226" y="80">Microbes aquatiques</text></svg>
+<h3>IX. Productivité et rendement</h3>
+<p><b>Biomasse :</b> masse totale des êtres vivants d’un biotope. On compte chaque espèce, on estime la masse moyenne d’un individu par échantillonnage (pour un arbre, à partir de sa circonférence), on multiplie par l’effectif, puis on additionne.</p>
+<div class="f"><b>Production primaire brute (PB)</b> : toute la matière organique fabriquée par photosynthèse.<br><b>Production primaire nette</b> = PB − respiration.<br><b>Production secondaire</b> : matière fabriquée par les hétérotrophes.<br><b>Productivité</b> : Pr = q / (surface × temps)</div>
+<p><b>Exemple : forêt de 10 ha.</b></p>
+<div class="f">Espèce : effectif ; masse au début → après 1 an<br>Eucalyptus : 200 ; 100 → 150 kg<br>Manguier : 100 ; 200 → 300 kg<br>Neem : 150 ; 90 → 150 kg</div>
+<p>Biomasse initiale = 20 000 + 20 000 + 13 500 = <b>53 500 kg</b>.<br>Après un an = 30 000 + 30 000 + 22 500 = <b>82 500 kg</b>.<br>q = 29 000 kg = 29 000 000 g ; S = 100 000 m² ; t = 365 j.<br>Pr ≈ <b>0,79 g/m²/jour</b>.</p>
+<p><b>Biomasse utile :</b> matière consommable par les niveaux trophiques.</p>
+<div class="f">Rendement de production (%) : Rp = P / A × 100<br>P : matière utilisée pour la croissance ; A : matière assimilée</div>
+<h3>X. L’écosystème</h3>
+<p>C’est l’ensemble formé par un milieu physique (<b>biotope</b>) et les êtres vivants qui le peuplent, avec des échanges permanents de matière et d’énergie.</p>
+<p><b>Exemple : le lac.</b> Les algues utilisent la lumière, les sels minéraux et le CO₂ dissous pour fabriquer la matière organique. Elles nourrissent de petits animaux (crustacés, larves de moustiques), mangés par les carpes et les silures. Les micro-organismes décomposent les débris et rendent au milieu les sels minéraux et le CO₂.</p>
+<p><b>Évolution en 5 étapes</b><br>1. Sol nu avec des conditions climatiques et édaphiques favorables.<br>2. Des graines arrivent (oiseaux, animaux, homme) : végétation pionnière herbacée.<br>3. Les plantes vivaces remplacent les annuelles ; insectes, rongeurs, oiseaux et herbivores s’installent.<br>4. Une strate arbustive apparaît.<br>5. Les arbres se développent ; animaux arboricoles et carnivores arrivent : c’est la maturité.</p>
+<p><b>Climax :</b> équilibre entre les animaux et les végétaux dans des conditions de climat et de sol données.</p>
+<h3>XI. Transfert de matière et d’énergie</h3>
+<p>Dans la <b>pyramide des nombres</b>, chaque niveau trophique est un rectangle dont la longueur représente son effectif. Les producteurs sont en bas.</p>
+<p><b>Exemple : prairie de graminées.</b></p><svg viewBox="0 0 340 130" style="width:100%;background:#fff;border-radius:10px;font-size:10px" text-anchor="middle"><rect x="169" y="5" width="2" height="15" fill="#6f93d6"/><text x="170" y="31">C3 : 30</text><rect x="160" y="35" width="19" height="15" fill="#6f93d6"/><text x="170" y="61">C2 : 354 904</text><rect x="151" y="65" width="39" height="15" fill="#6f93d6"/><text x="170" y="91">C1 : 708 624</text><rect x="10" y="95" width="320" height="15" fill="#6f93d6"/><text x="170" y="121">Producteurs : 5 842 424</text></svg>
+<p>Les 30 consommateurs C3 sont à peine visibles à cette échelle.</p>
+<h3>Exercices d’application</h3>
+<p><b>1.</b> X<sub>t</sub> = 200, N = 30, M = 20, I = 5, E = 10. Calcule X<sub>t+1</sub>.</p>
+<details><summary>Corrigé</summary>200 + 30 − 20 + 5 − 10 = <b>205</b>.</details>
+<p><b>2.</b> 10 000 habitants, 1200 naissances et 600 décès en 4 ans. Calcule Tn, Tm, Tc.</p>
+<details><summary>Corrigé</summary>Tn = 1200 / 40 000 × 1000 = <b>30 ‰</b>.<br>Tm = 600 / 40 000 × 1000 = <b>15 ‰</b>.<br>Tc = <b>15 ‰</b>.</details>
+<p><b>3.</b> Calcule l’effectif total des buffles et donne le type de pyramide.</p>
+<details><summary>Corrigé</summary>Mâles 1045 + femelles 1130 = <b>2175</b>. Base large : population en expansion.</details>
+<p><b>4.</b> Dans « herbe → criquet → lézard → serpent », donne le niveau de chacun.</p>
+<details><summary>Corrigé</summary>Herbe : producteur. Criquet : C1. Lézard : C2. Serpent : C3.</details>
+<p><b>5.</b> Sur 2 ha, la biomasse augmente de 14 600 kg en un an. Calcule la productivité en g/m²/jour.</p>
+<details><summary>Corrigé</summary>14 600 000 / (20 000 × 365) = <b>2 g/m²/jour</b>.</details>
+<p><b>6.</b> Un animal assimile 500 kg et en utilise 50 kg pour grandir. Calcule Rp.</p>
+<details><summary>Corrigé</summary>50 / 500 × 100 = <b>10 %</b>.</details>
+</template>
+<template id="en1">
+<h3>1. Vocabulary (vocabulaire)</h3><div class="f"><b>Cellular phone</b> : Téléphone portable<br><b>Smartphone</b> : Téléphone intelligent<br><b>Call</b> : Appeler<br><b>Message</b> : Message<br><b>Text message</b> : SMS<br><b>Internet</b> : Internet<br><b>Network</b> : Réseau<br><b>Battery</b> : Batterie<br><b>Charger</b> : Chargeur<br><b>Screen</b> : Écran<br><b>Download</b> : Télécharger<br><b>Social media</b> : Réseaux sociaux<br><b>Advantages</b> : Avantages<br><b>Disadvantages</b> : Inconvénients<br><b>Communication</b> : Communication<br><b>Phone</b> : Téléphone</div>
+<h3>2. Advantages (avantages)</h3>
+<p>• They facilitate communication. <i>(Ils facilitent la communication.)</i><br>• They help students to do research. <i>(Ils aident les élèves à faire des recherches.)</i><br>• They allow people to communicate quickly. <i>(Ils permettent de communiquer rapidement.)</i><br>• They provide access to information. <i>(Ils donnent accès à l’information.)</i></p>
+<h3>3. Disadvantages (inconvénients)</h3>
+<p>• They can disturb students during lessons. <i>(Ils peuvent déranger pendant les cours.)</i><br>• They can waste time. <i>(Ils peuvent faire perdre du temps.)</i><br>• They can cause distraction. <i>(Ils peuvent distraire.)</i><br>• They may expose users to false information. <i>(Ils peuvent exposer à de fausses informations.)</i></p>
+<h3>4. Useful expressions</h3>
+<div class="f">In my opinion : à mon avis<br>I think that : je pense que<br>First of all : tout d’abord<br>Moreover : de plus<br>However : cependant<br>To conclude : pour conclure</div>
+<h3>5. Writing (expression écrite)</h3>
+<p><b>Topic: Are cellular phones useful to students?</b></p>
+<div class="f">Cellular phones are very useful in our society. They help students to do research and communicate with their friends. However, they can disturb students during lessons. In my opinion, students should use them responsibly.</div>
+<details><summary>Traduction</summary>Les téléphones portables sont très utiles dans notre société. Ils aident les élèves à faire des recherches et à communiquer avec leurs amis. Cependant, ils peuvent les déranger pendant les cours. À mon avis, les élèves doivent les utiliser de façon responsable.</details>
+<h3>6. Grammar</h3>
+<h4>Present simple : habitudes et vérités générales</h4>
+<div class="f">I go / he goes<br>I don’t go / he doesn’t go<br>Do you go? / Does he go?</div>
+<p>I play football every day. He does not play football.</p>
+<h4>Present continuous : action en cours</h4>
+<div class="f">Sujet + am / is / are + verbe en -ing</div>
+<p>I am studying now. They are playing now.</p>
+<h3>Exercices</h3>
+<p><b>A.1.</b> She ___ to school every day. (go / goes / going)</p><details><summary>Corrigé</summary><b>goes</b> : habitude, avec she.</details>
+<p><b>A.2.</b> I am ___ English now. (study / studying / studies)</p><details><summary>Corrigé</summary><b>studying</b> : action en cours.</details>
+<p><b>B.</b> Traduis : « Les téléphones sont utiles. » et « Il faut les utiliser avec modération. »</p><details><summary>Corrigé</summary>Phones are useful.<br>We should use them in moderation.</details>
+<p><b>C.</b> Mets à la forme négative : « He uses his phone in class. »</p><details><summary>Corrigé</summary>He doesn’t use his phone in class.</details>
+<p><b>D.</b> Mets au present continuous : « They (call) their parents now. »</p><details><summary>Corrigé</summary>They are calling their parents now.</details>
+</template>
+<template id="en2"><h3>Vocabulary</h3><div class='f'><b>Medicine</b> : médicament<br><b>Drug</b> : médicament, drogue<br><b>Doctor</b> : médecin<br><b>Nurse</b> : infirmier<br><b>Hospital</b> : hôpital<br><b>Pharmacy</b> : pharmacie<br><b>Patient</b> : patient<br><b>Disease</b> : maladie<br><b>Headache</b> : mal de tête<br><b>Fever</b> : fièvre<br><b>Prescription</b> : ordonnance<br><b>Treatment</b> : traitement<br><b>Health</b> : santé<br><b>Illness</b> : maladie<br><b>Symptoms</b> : symptômes<br><b>Care</b> : soin</div><h3>Definition</h3><div class='f'>Self-medication is the practice of treating oneself without medical advice.<br><i>Se soigner soi-même sans conseil médical.</i></div><h3>Causes</h3><p>• Poverty <i>(pauvreté)</i><br>• Lack of hospitals <i>(manque d’hôpitaux)</i><br>• Lack of medical information <i>(manque d’informations)</i></p><h3>Consequences</h3><p>• Health problems <i>(problèmes de santé)</i><br>• Wrong treatment <i>(mauvais traitement)</i><br>• Complications <i>(complications)</i></p><h3>Useful sentences</h3><p>• We must consult a doctor. <i>(Nous devons consulter un médecin.)</i><br>• Health is wealth. <i>(La santé est une richesse.)</i><br>• We should avoid self-medication. <i>(Nous devrions éviter l’automédication.)</i></p><h3>Grammar</h3><div class='f'><b>Must</b> (obligation forte) : You must see a doctor.<br><b>Have to</b> (obligation) : I have to take medicine.<br><b>Should</b> (conseil) : You should keep healthy.<br><b>Must not</b> (interdiction) : You must not take the wrong medicine.</div><h3>Writing: dangers of self-medication</h3><div class='f'>Self-medication can be dangerous. It can cause health problems and even death. We should always consult a doctor.</div><h3>Exercices</h3><p>Self-medication can cause ___. (health problems / wealth / help)</p><details><summary>Corrigé</summary><b>health problems</b></details><p>We must ___ a doctor. (consult / refuse / forget)</p><details><summary>Corrigé</summary><b>consult</b></details><p>Traduis : You should avoid self-medication. Health is wealth.</p><details><summary>Corrigé</summary>Tu devrais éviter l’automédication. La santé est une richesse.</details><p>What are its dangers and what can we do?</p><details><summary>Corrigé</summary>It can cause health problems, complications and death. We should consult a doctor.</details></template>
+<template id="en3"><h3>Vocabulary</h3><div class='f'><b>Plastic bags</b> : sachets plastiques<br><b>Environment</b> : environnement<br><b>Pollution</b> : pollution<br><b>Waste</b> : déchets<br><b>Rubbish</b> : ordures<br><b>Nature</b> : nature<br><b>Soil</b> : sol<br><b>Water</b> : eau<br><b>Animals</b> : animaux<br><b>Dirty</b> : sale<br><b>Clean</b> : propre<br><b>Recycle</b> : recycler<br><b>Protect</b> : protéger<br><b>Destroy</b> : détruire<br><b>Danger</b> : danger</div><h3>Causes</h3><p>• Poor waste management <i>(mauvaise gestion des déchets)</i><br>• Excessive use of plastic bags <i>(usage excessif)</i><br>• Lack of environmental education <i>(manque d’éducation environnementale)</i></p><h3>Consequences</h3><p>• They pollute the environment. <i>(Ils polluent.)</i><br>• They block drainage systems. <i>(Ils bouchent les caniveaux.)</i><br>• They can harm animals. <i>(Ils nuisent aux animaux.)</i><br>• They make our surroundings dirty. <i>(Ils salissent notre cadre.)</i></p><h3>Solutions</h3><p>• We should recycle plastic bags. <i>(recycler)</i><br>• We must keep our environment clean. <i>(garder propre)</i><br>• We should use reusable bags. <i>(sacs réutilisables)</i></p><h3>Useful expressions</h3><div class='f'>In my opinion : à mon avis<br>First of all : tout d’abord<br>Moreover : de plus<br>However : cependant<br>To conclude : pour conclure</div><h3>Writing: protecting our environment</h3><div class='f'>We can reduce the use of plastic bags, recycle them and keep our environment clean for a better future.</div><h3>Exercices</h3><p>Plastic bags can ___ the environment. (protect / pollute / clean)</p><details><summary>Corrigé</summary><b>pollute</b></details><p>We should ___ plastic bags. (use / recycle / throw)</p><details><summary>Corrigé</summary><b>recycle</b></details><p>Traduis : The environment is important. We must recycle plastic bags.</p><details><summary>Corrigé</summary>L’environnement est important. Nous devons recycler les sachets plastiques.</details></template>
+<template id="en4"><h3>Vocabulary</h3><div class='f'><b>Smuggling</b> : contrebande<br><b>Smuggler</b> : contrebandier<br><b>Customs</b> : douanes<br><b>Border</b> : frontière<br><b>Illegal</b> : illégal<br><b>Goods</b> : marchandises<br><b>Trade</b> : commerce<br><b>Law</b> : loi<br><b>Police officer</b> : policier<br><b>Government</b> : gouvernement<br><b>Tax</b> : taxe<br><b>Crime</b> : crime<br><b>Punishment</b> : punition<br><b>Trafficking</b> : trafic</div><h3>Definition</h3><div class='f'>Smuggling is the illegal movement of goods across borders.<br><i>Transport illégal de marchandises à travers les frontières.</i></div><h3>Causes</h3><p>• Poverty <i>(pauvreté)</i><br>• Unemployment <i>(chômage)</i><br>• Greed <i>(cupidité)</i><br>• Lack of control <i>(manque de contrôle)</i></p><h3>Consequences</h3><p>• Loss of government revenue <i>(perte de recettes)</i><br>• Insecurity <i>(insécurité)</i><br>• Unfair competition <i>(concurrence déloyale)</i></p><h3>Solutions</h3><p>• Governments should enforce the law. <i>(appliquer la loi)</i><br>• People should respect customs regulations. <i>(respecter les règles douanières)</i><br>• Citizens should report illegal activities. <i>(signaler les activités illégales)</i></p><h3>Useful expressions</h3><div class='f'>In my opinion : à mon avis<br>First of all : tout d’abord<br>Moreover : de plus<br>However : cependant<br>To conclude : pour conclure</div><h3>Reading</h3><div class='f'>Smuggling is a serious problem in our country. It causes loss of revenue and insecurity. We must fight against this practice.</div><h3>Writing: stopping smuggling</h3><div class='f'>We must strengthen customs control, educate the people and punish smugglers to stop this illegal practice.</div><h3>Exercices</h3><p>Smuggling is ___ crime. (a legal / an illegal / a useful)</p><details><summary>Corrigé</summary><b>an illegal</b></details><p>The government should ___ smuggling. (ignore / prevent / support)</p><details><summary>Corrigé</summary><b>prevent</b></details><p>Traduis : We must respect the law. Smuggling harms our country.</p><details><summary>Corrigé</summary>Nous devons respecter la loi. La contrebande nuit à notre pays.</details></template>
+<template id="en5"><h3>Vocabulary</h3><div class='f'><b>Child</b> : enfant<br><b>Children</b> : enfants<br><b>Rights</b> : droits<br><b>Duties</b> : devoirs<br><b>Education</b> : éducation<br><b>Protection</b> : protection<br><b>Freedom</b> : liberté<br><b>Family</b> : famille<br><b>School</b> : école<br><b>Respect</b> : respect<br><b>Equality</b> : égalité<br><b>Health</b> : santé<br><b>Shelter</b> : abri<br><b>Food</b> : nourriture</div><h3>Rights</h3><p>• The right to education <i>(éducation)</i><br>• The right to health <i>(santé)</i><br>• The right to food <i>(alimentation)</i><br>• The right to protection <i>(protection)</i><br>• The right to a name <i>(un nom)</i></p><h3>Duties</h3><p>• To respect parents and teachers <i>(respecter parents et enseignants)</i><br>• To study hard <i>(bien travailler)</i><br>• To protect the environment <i>(protéger l’environnement)</i><br>• To respect other people <i>(respecter les autres)</i></p><h3>Reading</h3><div class='f'>Children are the future of our society. They have rights and duties. Every child has the right to education, health and protection. Children must also respect their parents, teachers and the environment.</div><h3>Writing: protecting children</h3><div class='f'>We can give good education to every child, protect them from violence and help them to live in a healthy and peaceful environment.</div><h3>Exercices</h3><p>Every child has the right to ___. (work / education / violence)</p><details><summary>Corrigé</summary><b>education</b></details><p>Children must ___ their parents. (respect / ignore / hate)</p><details><summary>Corrigé</summary><b>respect</b></details><p>Traduis : Children have rights. Education is important.</p><details><summary>Corrigé</summary>Les enfants ont des droits. L’éducation est importante.</details></template>
+<template id="en7"><h3>Vocabulary</h3><div class='f'><b>Smoking</b> : tabagisme<br><b>Smoker</b> : fumeur<br><b>Drug</b> : drogue<br><b>Addiction</b> : dépendance<br><b>Violence</b> : violence<br><b>Health</b> : santé<br><b>Prevention</b> : prévention<br><b>Danger</b> : danger<br><b>Victim</b> : victime<br><b>Awareness</b> : sensibilisation<br><b>Behaviour</b> : comportement<br><b>Consequence</b> : conséquence<br><b>Peace</b> : paix<br><b>Conflict</b> : conflit</div><h3>Definition</h3><div class='f'>Smoking, drug addiction and violence are harmful behaviours that destroy our health and our society.</div><h3>Causes</h3><p>• Lack of education <i>(manque d’éducation)</i><br>• Social problems <i>(problèmes sociaux)</i><br>• Peer pressure <i>(pression des amis)</i><br>• Stress and poverty <i>(stress et pauvreté)</i></p><h3>Consequences</h3><p>• Health problems <i>(santé)</i><br>• Family problems <i>(famille)</i><br>• Social insecurity <i>(insécurité)</i><br>• Loss of future <i>(avenir perdu)</i></p><h3>Prevention</h3><p>• Avoid smoking and drugs. <i>(éviter tabac et drogues)</i><br>• Promote peace. <i>(promouvoir la paix)</i><br>• Respect others. <i>(respecter les autres)</i><br>• Take care of your health. <i>(prendre soin de sa santé)</i></p><h3>Writing</h3><div class='f'>We can avoid smoking and drugs. We should promote peace, respect others and study hard. A peaceful life is better than violence.</div><h3>Exercices</h3><p>Smoking is very ___. (good / bad / useful)</p><details><summary>Corrigé</summary><b>bad</b></details><p>We must avoid ___. (peace / violence / health)</p><details><summary>Corrigé</summary><b>violence</b></details><p>Traduis : Prevention is better than cure. Violence destroys our society.</p><details><summary>Corrigé</summary>Mieux vaut prévenir que guérir. La violence détruit notre société.</details></template>
+<template id="entech"><h3>Vocabulary</h3><div class='f'><b>Technology</b> : technologie<br><b>Computer</b> : ordinateur<br><b>Smartphone</b> : téléphone intelligent<br><b>Tablet</b> : tablette<br><b>Software</b> : logiciel<br><b>Hardware</b> : matériel<br><b>Robot</b> : robot<br><b>Artificial Intelligence</b> : intelligence artificielle<br><b>Social media</b> : réseaux sociaux<br><b>Digital</b> : numérique<br><b>Device</b> : appareil<br><b>Network</b> : réseau</div><h3>Definition</h3><div class='f'>Technology is the use of science to make our lives easier and better.</div><h3>Advantages</h3><p>• It facilitates communication. <i>(communication)</i><br>• It helps in education. <i>(éducation)</i><br>• It improves healthcare. <i>(soins de santé)</i><br>• It boosts development. <i>(développement)</i></p><h3>Disadvantages</h3><p>• It can cause addiction. <i>(dépendance)</i><br>• It can harm health. <i>(nuit à la santé)</i><br>• It can lead to unemployment. <i>(chômage)</i><br>• It can spread false information. <i>(fausses informations)</i></p><h3>Useful expressions</h3><div class='f'>In my opinion : à mon avis<br>First of all : tout d’abord<br>Moreover : de plus<br>However : cependant<br>To conclude : pour conclure</div><h3>Writing: using technology wisely</h3><div class='f'>We can use technology for good purposes. We should not spend too much time on phones and social media. A balanced use is better for our study and our health.</div><h3>Exercices</h3><p>Technology helps ___. (us / our / we)</p><details><summary>Corrigé</summary><b>us</b></details><p>We must not use technology ___. (badly / wisely / always)</p><details><summary>Corrigé</summary><b>badly</b></details><p>Traduis : Technology is important. I use a computer every day.</p><details><summary>Corrigé</summary>La technologie est importante. J’utilise un ordinateur chaque jour.</details></template>
+<template id="p1">
+<p><b>Objectifs :</b> décrire un mouvement, calculer une vitesse, reconnaître les mouvements rectiligne et circulaire uniformes.</p>
+<h3>1. Mouvement et référentiel</h3>
+<p>La <b>mécanique</b> étudie les mouvements. La <b>cinématique</b> les décrit sans s’occuper de leurs causes.</p>
+<p>Un corps est en mouvement si sa position change par rapport à un autre corps choisi comme référence : le <b>référentiel</b>. Le mouvement est donc <b>relatif</b>.</p><svg viewBox="0 0 340 125" style="width:100%;background:#fff;border-radius:10px;font-size:11px" fill="#14213d"><defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs><rect x="50" y="25" width="170" height="55" rx="8" fill="#dde7f8" stroke="#0b3d91"/><circle cx="80" cy="82" r="10"/><circle cx="190" cy="82" r="10"/><circle cx="120" cy="50" r="4" fill="#0b3d91"/><text x="120" y="70" text-anchor="middle">Ali (assis)</text><line x1="228" y1="50" x2="285" y2="50" stroke="#c0392b" stroke-width="2" marker-end="url(#f)"/><text x="255" y="40" text-anchor="middle">v</text><line x1="20" y1="93" x2="320" y2="93" stroke="#667" stroke-width="2" /><circle cx="300" cy="75" r="4" fill="#0b3d91"/><text x="300" y="62" text-anchor="middle">Awa</text><text x="170" y="115" text-anchor="middle">Ali bouge pour Awa, pas pour le car</text></svg>
+<div class="f"><b>Référentiel terrestre</b> : le sol (mouvements sur la Terre).<br><b>Géocentrique</b> : centre de la Terre (satellites).<br><b>Héliocentrique</b> : centre du Soleil (planètes).</div>
+<p>On étudie souvent le corps comme un <b>point mobile</b>, quand sa taille est petite devant la distance parcourue.</p>
+<h3>2. Repérer le mobile</h3>
+<p>On a besoin d’un <b>repère d’espace</b> et d’un <b>repère de temps</b> (une origine des dates et une unité, la seconde).</p><svg viewBox="0 0 340 170" style="width:100%;background:#fff;border-radius:10px;font-size:11px" fill="#14213d"><defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs><line x1="40" y1="140" x2="310" y2="140" stroke="#c0392b" stroke-width="2" marker-end="url(#f)"/><line x1="40" y1="140" x2="40" y2="15" stroke="#c0392b" stroke-width="2" marker-end="url(#f)"/><text x="315" y="155" text-anchor="middle">x</text><text x="27" y="20" text-anchor="middle">y</text><text x="30" y="155" text-anchor="middle">O</text><line x1="40" y1="140" x2="200" y2="60" stroke="#c0392b" stroke-width="2" marker-end="url(#f)"/><circle cx="200" cy="60" r="4" fill="#0b3d91"/><text x="212" y="55" text-anchor="start">M (x ; y)</text><line x1="200" y1="60" x2="200" y2="140" stroke="#667" stroke-width="2" stroke-dasharray="4"/><line x1="40" y1="60" x2="200" y2="60" stroke="#667" stroke-width="2" stroke-dasharray="4"/><text x="200" y="155" text-anchor="middle">x</text><text x="27" y="64" text-anchor="middle">y</text></svg>
+<div class="f">Vecteur position : <b>OM</b> = x <b>i</b> + y <b>j</b><br>Distance à l’origine : OM = √(x² + y²)<br>Durée : Δt = t₂ − t₁</div>
+<p><i>Une date est un instant précis ; une durée sépare deux dates.</i></p>
+<h3>3. La trajectoire</h3>
+<p>C’est l’ensemble des positions successives du mobile. Elle peut être <b>rectiligne</b> (droite), <b>circulaire</b> (cercle) ou <b>curviligne</b> (courbe). Elle dépend du référentiel.</p>
+<h3>4. La vitesse</h3>
+<div class="f">Vitesse moyenne : vm = d / Δt<br>d en mètres, Δt en secondes, vm en m/s<br>1 m/s = 3,6 km/h</div>
+<p><b>Vitesse instantanée :</b> vitesse à un instant donné (compteur d’une moto). Sur un enregistrement, on la calcule avec les deux points voisins :</p>
+<div class="f">v₂ = M₁M₃ / (t₃ − t₁)</div>
+<p>Le <b>vecteur vitesse</b> a une origine (le point M), une direction (la tangente), un sens (celui du mouvement) et une valeur (v).</p><svg viewBox="0 0 340 160" style="width:100%;background:#fff;border-radius:10px;font-size:11px" fill="#14213d"><defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs><path d="M20 140 Q170 -40 320 140" fill="none" stroke="#667" stroke-width="2"/><circle cx="95" cy="72" r="4" fill="#0b3d91"/><text x="90" y="93" text-anchor="middle">M</text><line x1="95" y1="72" x2="160" y2="30" stroke="#c0392b" stroke-width="2" marker-end="url(#f)"/><text x="172" y="28" text-anchor="middle">v</text><text x="170" y="150" text-anchor="middle">Le vecteur vitesse est tangent à la trajectoire</text></svg>
+<h3>5. Nature du mouvement</h3>
+<p>Voici les positions d’un mobile prises à intervalles de temps égaux (de gauche à droite).</p><svg viewBox="0 0 340 150" style="width:100%;background:#fff;border-radius:10px;font-size:11px" fill="#14213d"><defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs><line x1="20" y1="35" x2="320" y2="35" stroke="#667" stroke-width="2" /><circle cx="30" cy="35" r="4" fill="#0b3d91"/><circle cx="80" cy="35" r="4" fill="#0b3d91"/><circle cx="130" cy="35" r="4" fill="#0b3d91"/><circle cx="180" cy="35" r="4" fill="#0b3d91"/><circle cx="230" cy="35" r="4" fill="#0b3d91"/><circle cx="280" cy="35" r="4" fill="#0b3d91"/><text x="170" y="23" text-anchor="middle">Uniforme : écarts égaux</text><line x1="20" y1="85" x2="320" y2="85" stroke="#667" stroke-width="2" /><circle cx="30" cy="85" r="4" fill="#0b3d91"/><circle cx="45" cy="85" r="4" fill="#0b3d91"/><circle cx="75" cy="85" r="4" fill="#0b3d91"/><circle cx="120" cy="85" r="4" fill="#0b3d91"/><circle cx="180" cy="85" r="4" fill="#0b3d91"/><circle cx="255" cy="85" r="4" fill="#0b3d91"/><text x="170" y="73" text-anchor="middle">Accéléré : écarts croissants</text><line x1="20" y1="135" x2="320" y2="135" stroke="#667" stroke-width="2" /><circle cx="30" cy="135" r="4" fill="#0b3d91"/><circle cx="105" cy="135" r="4" fill="#0b3d91"/><circle cx="165" cy="135" r="4" fill="#0b3d91"/><circle cx="210" cy="135" r="4" fill="#0b3d91"/><circle cx="240" cy="135" r="4" fill="#0b3d91"/><circle cx="255" cy="135" r="4" fill="#0b3d91"/><text x="170" y="123" text-anchor="middle">Retardé : écarts décroissants</text></svg>
+<h3>6. Mouvement rectiligne uniforme (MRU)</h3>
+<p>La trajectoire est une droite et le vecteur vitesse est constant.</p>
+<div class="f"><b>Équation horaire :</b> x = v (t − t₀) + x₀<br>Si t₀ = 0 : x = vt + x₀<br>x₀ : position à la date t₀</div>
+<p>v est positive si le mobile avance dans le sens de l’axe, négative sinon. Le graphe de x en fonction de t est une droite.</p><svg viewBox="0 0 340 170" style="width:100%;background:#fff;border-radius:10px;font-size:11px" fill="#14213d"><defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs><line x1="40" y1="140" x2="310" y2="140" stroke="#c0392b" stroke-width="2" marker-end="url(#f)"/><line x1="40" y1="140" x2="40" y2="15" stroke="#c0392b" stroke-width="2" marker-end="url(#f)"/><text x="310" y="157" text-anchor="middle">t (s)</text><text x="45" y="14" text-anchor="start">x (m)</text><line x1="40" y1="120" x2="260" y2="32" stroke="#0b3d91" stroke-width="2" /><text x="30" y="124" text-anchor="middle">x₀</text><text x="215" y="85" text-anchor="start">pente = v</text></svg>
+<h3>7. Mouvement circulaire uniforme (MCU)</h3>
+<p>La trajectoire est un cercle de rayon R et la valeur de la vitesse est constante. La <b>direction</b> de la vitesse change sans cesse.</p><svg viewBox="0 0 340 200" style="width:100%;background:#fff;border-radius:10px;font-size:11px" fill="#14213d"><defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs><circle cx="170" cy="100" r="70" fill="none" stroke="#667" stroke-width="2"/><circle cx="170" cy="100" r="4" fill="#0b3d91"/><text x="158" y="112" text-anchor="middle">O</text><line x1="170" y1="100" x2="240" y2="100" stroke="#667" stroke-width="2" /><line x1="170" y1="100" x2="219" y2="51" stroke="#667" stroke-width="2" /><text x="205" y="117" text-anchor="middle">R</text><text x="197" y="92" text-anchor="middle">θ</text><circle cx="219" cy="51" r="4" fill="#0b3d91"/><line x1="219" y1="51" x2="170" y2="2" stroke="#c0392b" stroke-width="2" marker-end="url(#f)"/><text x="158" y="12" text-anchor="middle">v</text><text x="232" y="45" text-anchor="middle">M</text><text x="170" y="192" text-anchor="middle">v est tangente, donc perpendiculaire à OM</text></svg>
+<div class="f">Vitesse angulaire : ω = Δθ / Δt (rad/s)<br>Vitesse linéaire : v = R ω<br>Période (durée d’un tour) : T = 2π / ω<br>Fréquence (tours par seconde) : f = 1 / T (Hz)</div>
+<h3>Méthode pour un exercice</h3>
+<p>1. Choisir le référentiel et le repère. 2. Noter les données. 3. Convertir les unités. 4. Écrire la formule, puis calculer. 5. Vérifier le résultat.</p>
+<h3>Exercices</h3>
+<p><b>1.</b> Un car parcourt 120 km en 1 h 30. Calcule sa vitesse moyenne en km/h et en m/s.</p><details><summary>Corrigé</summary>vm = 120 / 1,5 = <b>80 km/h</b> ≈ <b>22,2 m/s</b>.</details>
+<p><b>2.</b> Convertis 90 km/h en m/s, et 10 m/s en km/h.</p><details><summary>Corrigé</summary>90 / 3,6 = <b>25 m/s</b>. 10 × 3,6 = <b>36 km/h</b>.</details>
+<p><b>3.</b> x = 4t − 8 (SI). Donne la vitesse, la position initiale et la date de passage à l’origine.</p><details><summary>Corrigé</summary>v = <b>4 m/s</b> ; x₀ = <b>−8 m</b>.<br>4t − 8 = 0, donc t = <b>2 s</b>.</details>
+<p><b>4.</b> A et B sont distants de 200 km. Une voiture part de A à 60 km/h, une autre part de B à la même heure vers A à 40 km/h. Où et quand se croisent-elles ?</p><details><summary>Corrigé</summary>xA = 60t ; xB = 200 − 40t.<br>60t = 200 − 40t, donc t = <b>2 h</b>, à <b>120 km</b> de A.</details>
+<p><b>5.</b> Les points sont marqués toutes les 0,1 s et M₁M₃ = 8 cm. Calcule v₂.</p><details><summary>Corrigé</summary>v₂ = 0,08 / 0,2 = <b>0,4 m/s</b>.</details>
+<p><b>6.</b> Une roue de rayon 0,5 m fait 2 tours par seconde. Calcule T, ω et v d’un point du bord.</p><details><summary>Corrigé</summary>T = 1/2 = <b>0,5 s</b>.<br>ω = 2πf = 4π ≈ <b>12,6 rad/s</b>.<br>v = Rω ≈ <b>6,3 m/s</b>.</details>
+<h3>Formules à retenir</h3>
+<p><b>Repérage et durée</b></p>
+<div class="f">OM = x i + y j<br>OM = √(x² + y²)<br>Δt = t₂ − t₁</div>
+<p><b>Vitesses</b></p>
+<div class="f">vm = d / Δt<br>d = vm × Δt<br>Δt = d / vm<br>v₂ = M₁M₃ / (t₃ − t₁)<br>1 m/s = 3,6 km/h</div>
+<p><b>Mouvement rectiligne uniforme</b></p>
+<div class="f">v = constante<br>x = v (t − t₀) + x₀<br>x = vt + x₀ (si t₀ = 0)<br>v = (x₂ − x₁) / (t₂ − t₁)</div>
+<p><b>Mouvement circulaire uniforme</b></p>
+<div class="f">ω = Δθ / Δt<br>s = R θ (longueur de l’arc, θ en rad)<br>v = R ω<br>T = 2π / ω<br>f = 1 / T<br>ω = 2πf<br>1 tour = 2π rad<br>1 tr/min = 2π / 60 rad/s</div>
+<p><b>Position et déplacement</b></p><div class="f">d(O,M) = √(x² + y²)<br>M₁M₂ = (x₂ − x₁) i + (y₂ − y₁) j<br>M₁M₂ = √((x₂ − x₁)² + (y₂ − y₁)²)<br>Déplacement sur un axe : Δx = x₂ − x₁</div><p><b>Vecteur vitesse</b></p><div class="f">v = vx i + vy j<br>v = √(vx² + vy²)<br>Vitesse moyenne : v = M₁M₂ / Δt (en vecteurs)<br>Sur un axe : vm = Δx / Δt<br>Plusieurs étapes : vm = (d₁ + d₂) / (t₁ + t₂)<br>Aller-retour sur la même distance : vm = 2v₁v₂ / (v₁ + v₂)</div><p><b>Conversions</b></p><div class="f">1 km = 1000 m<br>1 h = 60 min = 3600 s<br>km/h → m/s : diviser par 3,6<br>m/s → km/h : multiplier par 3,6<br>cm/s → m/s : diviser par 100<br>1 rad = 180° / π<br>θ (rad) = θ (degrés) × π / 180</div><p><b>MRU : toutes les formes</b></p><div class="f">v = (x − x₀) / (t − t₀)<br>x − x₀ = v (t − t₀)<br>t = t₀ + (x − x₀) / v<br>x₀ = x − v (t − t₀)</div><p><b>Deux mobiles (MRU)</b></p><div class="f">Rencontre : x₁(t) = x₂(t)<br>Sens contraires, distance D, départ en même temps : t = D / (v₁ + v₂)<br>Poursuite, avance D (v₁ > v₂) : t = D / (v₁ − v₂)<br>Distance entre eux : |x₁ − x₂|<br>Vitesse relative, même sens : v₁ − v₂<br>Vitesse relative, sens contraires : v₁ + v₂</div><p><b>MCU : toutes les formes</b></p><div class="f">Δθ = ω Δt<br>θ = ω (t − t₀) + θ₀<br>s = R ω Δt = v Δt<br>ω = v / R<br>R = v / ω<br>v = 2πR / T = 2πRf<br>ω = 2π / T<br>T = Δt / N (N : nombre de tours)<br>f = N / Δt<br>N = θ / 2π<br>Distance pour N tours : d = 2πRN<br>ω = 2πn / 60 (n en tr/min)</div><p><b>Transmission par courroie ou engrenages (même vitesse au bord)</b></p><div class="f">R₁ω₁ = R₂ω₂<br>R₁f₁ = R₂f₂</div></template>
+<template id="p2">
+<p><b>Objectifs :</b> reconnaître, représenter, mesurer et composer des forces.</p>
+<h3>1. Qu’est-ce qu’une force ?</h3>
+<p>C’est toute action capable de <b>mettre en mouvement</b> un corps, de <b>modifier son mouvement</b> ou de le <b>déformer</b>. Une force vient toujours d’un corps (l’acteur) et s’exerce sur un autre (le receveur).</p>
+<div class="f"><b>De contact</b> : réaction d’un support, tension d’un fil ou d’un ressort, frottement, poussée.<br><b>À distance</b> : poids, force magnétique, force électrique.<br><b>Localisée</b> (en un point) ou <b>répartie</b> (sur une surface ou un volume).</div>
+<p>Système étudié : les forces <b>extérieures</b> viennent d’objets hors du système, les <b>intérieures</b> d’objets qui en font partie.</p>
+<h3>2. Caractéristiques et représentation</h3>
+<p>Une force est un <b>vecteur</b> : point d’application, direction, sens et intensité. L’unité est le <b>newton (N)</b>, et on la mesure avec un <b>dynamomètre</b>.</p><svg viewBox="0 0 340 100" style="width:100%;background:#fff;border-radius:10px;font-size:11px" fill="#14213d"><defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs><line x1="20" y1="70" x2="320" y2="70" stroke="#aaa" stroke-width="2" stroke-dasharray="4"/><circle cx="90" cy="70" r="4"/><line x1="90" y1="70" x2="260" y2="70" stroke="#c0392b" stroke-width="2" marker-end="url(#g)"/><text x="90" y="90" text-anchor="middle">A : point d’application</text><text x="180" y="58" text-anchor="middle">F</text><text x="285" y="62" text-anchor="middle">sens</text><text x="170" y="20" text-anchor="middle">Droite d’action : la direction ; longueur : intensité</text></svg>
+<h3>3. Le poids</h3>
+<p>C’est l’attraction de la Terre. Point d’application : centre de gravité G. Direction : verticale. Sens : vers le bas.</p>
+<div class="f">P = m × g (m en kg ; g en N/kg)</div>
+<p>La <b>masse</b> ne change pas d’un lieu à l’autre ; le <b>poids</b> dépend de g.</p>
+<h3>4. La réaction d’un support</h3><svg viewBox="0 0 340 190" style="width:100%;background:#fff;border-radius:10px;font-size:11px" fill="#14213d"><defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs><line x1="30" y1="130" x2="310" y2="130" stroke="#667" stroke-width="2" /><rect x="145" y="96" width="50" height="34" fill="#dde7f8" stroke="#0b3d91"/><line x1="170" y1="113" x2="170" y2="40" stroke="#c0392b" stroke-width="2" marker-end="url(#g)"/><text x="185" y="48" text-anchor="middle">R</text><line x1="170" y1="113" x2="170" y2="180" stroke="#c0392b" stroke-width="2" marker-end="url(#g)"/><text x="185" y="176" text-anchor="middle">P</text><text x="100" y="110" text-anchor="middle">solide</text><text x="260" y="148" text-anchor="middle">table</text></svg>
+<p>Sans frottement, la réaction R est perpendiculaire au support. Ici, le solide est au repos : R et P se compensent.</p>
+<h3>5. La tension d’un fil et d’un ressort</h3><svg viewBox="0 0 340 190" style="width:100%;background:#fff;border-radius:10px;font-size:11px" fill="#14213d"><defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs><line x1="100" y1="15" x2="240" y2="15" stroke="#667" stroke-width="2" /><line x1="170" y1="15" x2="170" y2="95" stroke="#667" stroke-width="2" /><rect x="145" y="95" width="50" height="34" fill="#dde7f8" stroke="#0b3d91"/><line x1="170" y1="95" x2="170" y2="40" stroke="#c0392b" stroke-width="2" marker-end="url(#g)"/><text x="185" y="55" text-anchor="middle">T</text><line x1="170" y1="112" x2="170" y2="175" stroke="#c0392b" stroke-width="2" marker-end="url(#g)"/><text x="185" y="172" text-anchor="middle">P</text></svg>
+<div class="f">Ressort (loi de Hooke) : T = k × Δl<br>k : raideur (N/m) ; Δl = |l − l₀| (m)</div>
+<h3>6. Le frottement</h3>
+<p>Il s’oppose au glissement. La réaction n’est alors plus perpendiculaire au support : on la sépare en une partie normale Rn et un frottement f.</p><svg viewBox="0 0 340 200" style="width:100%;background:#fff;border-radius:10px;font-size:11px" fill="#14213d"><defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs><path d="M30 170H310V30Z" fill="#eee" stroke="#667"/><g transform="rotate(-26.6 170 100)"><rect x="145" y="66" width="50" height="34" fill="#dde7f8" stroke="#0b3d91"/></g><line x1="178" y1="83" x2="178" y2="175" stroke="#c0392b" stroke-width="2" marker-end="url(#g)"/><text x="192" y="172" text-anchor="middle">P</text><line x1="178" y1="83" x2="145" y2="17" stroke="#c0392b" stroke-width="2" marker-end="url(#g)"/><text x="135" y="28" text-anchor="middle">R</text><line x1="178" y1="83" x2="238" y2="53" stroke="#c0392b" stroke-width="2" marker-end="url(#g)"/><text x="248" y="48" text-anchor="middle">f</text><text x="75" y="165" text-anchor="middle">α</text><text x="170" y="192" text-anchor="middle">R ⊥ au plan ; f parallèle au plan</text></svg>
+<h3>7. La poussée d’Archimède</h3>
+<p>Un fluide pousse vers le haut tout corps immergé.</p><svg viewBox="0 0 340 170" style="width:100%;background:#fff;border-radius:10px;font-size:11px" fill="#14213d"><defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs><rect x="60" y="45" width="220" height="110" fill="#cfe6fb" stroke="#667"/><rect x="145" y="80" width="50" height="34" fill="#dde7f8" stroke="#0b3d91"/><line x1="170" y1="97" x2="170" y2="25" stroke="#c0392b" stroke-width="2" marker-end="url(#g)"/><text x="190" y="35" text-anchor="middle">Fa</text><line x1="170" y1="97" x2="170" y2="150" stroke="#c0392b" stroke-width="2" marker-end="url(#g)"/><text x="185" y="148" text-anchor="middle">P</text><text x="100" y="62" text-anchor="middle">eau</text></svg>
+<div class="f">Fa = ρ × V × g<br>ρ : masse volumique du fluide (kg/m³) ; V : volume immergé (m³)</div>
+<h3>8. Principe des actions réciproques</h3>
+<p>Si A exerce une force sur B, alors B exerce sur A une force de même droite d’action, de même intensité et de sens contraire. Ces deux forces agissent sur <b>deux corps différents</b>.</p>
+<h3>9. Composer et décomposer</h3><svg viewBox="0 0 340 180" style="width:100%;background:#fff;border-radius:10px;font-size:11px" fill="#14213d"><defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs><line x1="60" y1="150" x2="240" y2="150" stroke="#c0392b" stroke-width="2" marker-end="url(#g)"/><text x="200" y="166" text-anchor="middle">F₁</text><line x1="60" y1="150" x2="60" y2="30" stroke="#c0392b" stroke-width="2" marker-end="url(#g)"/><text x="45" y="60" text-anchor="middle">F₂</text><line x1="240" y1="150" x2="240" y2="30" stroke="#aaa" stroke-width="2" stroke-dasharray="4"/><line x1="60" y1="30" x2="240" y2="30" stroke="#aaa" stroke-width="2" stroke-dasharray="4"/><line x1="60" y1="150" x2="240" y2="30" stroke="#c0392b" stroke-width="2" marker-end="url(#g)"/><text x="165" y="75" text-anchor="middle">F = F₁ + F₂</text></svg>
+<p>La <b>résultante</b> remplace plusieurs forces. On peut aussi décomposer une force suivant deux axes :</p>
+<div class="f">Fx = F cos α<br>Fy = F sin α</div>
+<h3>10. Équilibre d’un solide</h3>
+<p><b>Deux forces :</b> même droite d’action, même intensité, sens contraires.<br><b>Trois forces non parallèles :</b> coplanaires, concourantes, et leur somme vectorielle est nulle.</p>
+<h3>Exercices</h3>
+<p><b>1.</b> Calcule le poids d’une personne de 50 kg sur la Terre (g = 9,8) puis sur la Lune (g = 1,6).</p><details><summary>Corrigé</summary>Terre : 50 × 9,8 = <b>490 N</b>. Lune : 50 × 1,6 = <b>80 N</b>.</details>
+<p><b>2.</b> Une force de 6 N allonge un ressort de 3 cm. Calcule k.</p><details><summary>Corrigé</summary>k = 6 / 0,03 = <b>200 N/m</b>.</details>
+<p><b>3.</b> F₁ = 3 N et F₂ = 4 N sont perpendiculaires. Calcule la résultante et son angle avec F₁.</p><details><summary>Corrigé</summary>F = √(9 + 16) = <b>5 N</b> ; tan θ = 4/3, θ ≈ <b>53°</b>.</details>
+<p><b>4.</b> Une masse de 2 kg est suspendue à un fil (g = 10). Calcule la tension.</p><details><summary>Corrigé</summary>T = P = 2 × 10 = <b>20 N</b>.</details>
+<p><b>5.</b> Une force de 100 N fait 30° avec l’horizontale. Calcule ses composantes.</p><details><summary>Corrigé</summary>Fx = 100 cos 30° ≈ <b>86,6 N</b> ; Fy = 100 sin 30° = <b>50 N</b>.</details>
+<p><b>6.</b> Un corps de 500 cm³ est entièrement immergé dans l’eau (ρ = 1000 kg/m³, g = 10). Calcule Fa.</p><details><summary>Corrigé</summary>Fa = 1000 × 0,0005 × 10 = <b>5 N</b>.</details>
+<p><b>7.</b> Un solide de 10 kg est retenu sur un plan incliné à 30°, sans frottement (g = 10), par une force parallèle au plan. Calcule T et R.</p><details><summary>Corrigé</summary>T = mg sin 30° = <b>50 N</b> ; R = mg cos 30° ≈ <b>86,6 N</b>.</details>
+<h3>Formules à retenir</h3>
+<p><b>Poids et masse</b></p><div class="f">P = m g<br>m = P / g<br>g = P / m<br>m = ρ V<br>P = ρ V g<br>1 kg = 1000 g ; 1 t = 1000 kg</div>
+<p><b>Ressort</b></p><div class="f">T = k |l − l₀|<br>k = T / Δl<br>Δl = T / k<br>l = l₀ + T / k (étirement)<br>l = l₀ − F / k (compression)<br>Masse suspendue : k Δl = m g</div>
+<p><b>Associations de ressorts</b></p><div class="f">En parallèle : k = k₁ + k₂<br>En série : 1/k = 1/k₁ + 1/k₂</div>
+<p><b>Archimède</b></p><div class="f">Fa = ρ V g<br>Fa = poids du fluide déplacé<br>Fa = P réel − P apparent<br>Flottaison : Fa = P<br>ρ fluide × V immergé = ρ solide × V solide<br>1 L = 0,001 m³ ; 1 cm³ = 0,000001 m³</div>
+<p><b>Pression</b></p><div class="f">p = F / S<br>F = p S<br>1 Pa = 1 N/m²</div>
+<p><b>Composantes</b></p><div class="f">Fx = F cos α<br>Fy = F sin α<br>F = √(Fx² + Fy²)<br>tan α = Fy / Fx</div>
+<p><b>Résultante de deux forces</b></p><div class="f">Même sens : F = F₁ + F₂<br>Sens contraires : F = |F₁ − F₂|<br>Perpendiculaires : F = √(F₁² + F₂²)<br>Angle θ quelconque : F = √(F₁² + F₂² + 2 F₁F₂ cos θ)<br>Même intensité : F = 2 F₁ cos(θ/2)</div>
+<p><b>Équilibre</b></p><div class="f">Somme des forces = 0<br>Somme des Fx = 0<br>Somme des Fy = 0<br>Actions réciproques : F(A→B) = − F(B→A)</div>
+<p><b>Plan incliné</b></p><div class="f">Px = m g sin α<br>Py = m g cos α<br>Rn = m g cos α<br>Équilibre sans traction : f = m g sin α<br>tan α = f / Rn<br>Réaction totale : R = √(Rn² + f²)</div>
+<p><b>Trigonométrie utile</b></p><div class="f">sin α = opposé / hypoténuse<br>cos α = adjacent / hypoténuse<br>tan α = opposé / adjacent<br>sin 30° = 0,5 ; cos 30° ≈ 0,87<br>sin 45° = cos 45° ≈ 0,71<br>sin 60° ≈ 0,87 ; cos 60° = 0,5</div>
+</template>
+<template id="p3">
+<p><b>Objectifs :</b> écrire et utiliser les conditions d’équilibre d’un solide.</p>
+<h3>1. Solide en équilibre</h3>
+<p>Un solide est en équilibre dans un référentiel s’il y reste <b>au repos</b>.</p>
+<div class="f"><b>Condition 1 (pas de translation)</b> : la somme vectorielle des forces extérieures est nulle.</div>
+<h3>2. Solide soumis à deux forces</h3>
+<p>Les deux forces ont la même droite d’action, la même intensité et des sens contraires.</p><svg viewBox="0 0 340 170" style="width:100%;background:#fff;border-radius:10px;font-size:11px" fill="#14213d"><defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs><rect x="140" y="65" width="60" height="36" fill="#dde7f8" stroke="#0b3d91"/><line x1="170" y1="83" x2="170" y2="15" stroke="#c0392b" stroke-width="2" marker-end="url(#h)"/><text x="188" y="28" text-anchor="middle">F₁</text><line x1="170" y1="83" x2="170" y2="151" stroke="#c0392b" stroke-width="2" marker-end="url(#h)"/><text x="188" y="148" text-anchor="middle">F₂</text><text x="80" y="88" text-anchor="middle">solide</text><text x="170" y="167" text-anchor="middle">Même droite, même valeur, sens contraires</text></svg>
+<h3>3. Solide soumis à trois forces non parallèles</h3>
+<p>Les trois forces sont <b>dans un même plan</b>, leurs droites d’action se coupent en un même point (<b>concourantes</b>) et leur somme vectorielle est nulle.</p><svg viewBox="0 0 340 200" style="width:100%;background:#fff;border-radius:10px;font-size:11px" fill="#14213d"><defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs><line x1="70" y1="20" x2="170" y2="100" stroke="#667" stroke-width="2" /><line x1="270" y1="20" x2="170" y2="100" stroke="#667" stroke-width="2" /><line x1="170" y1="100" x2="170" y2="130" stroke="#667" stroke-width="2" /><line x1="170" y1="100" x2="105" y2="48" stroke="#c0392b" stroke-width="2" marker-end="url(#h)"/><text x="100" y="75" text-anchor="middle">T₁</text><line x1="170" y1="100" x2="235" y2="48" stroke="#c0392b" stroke-width="2" marker-end="url(#h)"/><text x="242" y="75" text-anchor="middle">T₂</text><line x1="170" y1="100" x2="170" y2="185" stroke="#c0392b" stroke-width="2" marker-end="url(#h)"/><text x="185" y="180" text-anchor="middle">P</text><text x="75" y="150" text-anchor="middle">3 forces</text><text x="75" y="165" text-anchor="middle">concourantes</text></svg><svg viewBox="0 0 340 180" style="width:100%;background:#fff;border-radius:10px;font-size:11px" fill="#14213d"><defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs><line x1="100" y1="30" x2="100" y2="150" stroke="#c0392b" stroke-width="2" marker-end="url(#h)"/><text x="85" y="95" text-anchor="middle">P</text><line x1="100" y1="150" x2="210" y2="90" stroke="#c0392b" stroke-width="2" marker-end="url(#h)"/><text x="165" y="135" text-anchor="middle">T₁</text><line x1="210" y1="90" x2="100" y2="30" stroke="#c0392b" stroke-width="2" marker-end="url(#h)"/><text x="165" y="52" text-anchor="middle">T₂</text><text x="170" y="172" text-anchor="middle">Le polygone des forces est fermé</text></svg>
+<h3>4. Cas de plusieurs forces</h3>
+<p>On projette toutes les forces sur deux axes perpendiculaires :</p>
+<div class="f">Somme des Fx = 0<br>Somme des Fy = 0</div>
+<h3>Méthode de résolution</h3>
+<p>1. Choisir le système.<br>2. Faire l’inventaire des forces extérieures.<br>3. Faire un schéma.<br>4. Écrire la condition d’équilibre.<br>5. Projeter sur les axes ou utiliser le triangle des forces.<br>6. Calculer et vérifier.</p>
+<h3>Exercices</h3>
+<p><b>1.</b> Une lampe de 3 kg pend à un fil (g = 10). Calcule la tension.</p><details><summary>Corrigé</summary>Deux forces : T = P = <b>30 N</b>.</details>
+<p><b>2.</b> Un objet de poids 40 N est tenu par deux fils symétriques faisant chacun 30° avec l’horizontale. Calcule la tension.</p><details><summary>Corrigé</summary>Sur la verticale : 2T sin 30° = 40, donc <b>T = 40 N</b>.</details>
+<p><b>3.</b> Une boule de 5 kg (g = 10) est écartée par une force horizontale F ; le fil fait 30° avec la verticale. Calcule T et F.</p><details><summary>Corrigé</summary>T cos 30° = 50, donc T ≈ <b>57,7 N</b>.<br>F = T sin 30° ≈ <b>28,9 N</b>.</details>
+<p><b>4.</b> Un solide de 4 kg est retenu sur un plan incliné à 30°, sans frottement, par un ressort parallèle au plan (k = 200 N/m, g = 10). Calcule l’allongement.</p><details><summary>Corrigé</summary>T = mg sin 30° = 20 N.<br>Δl = 20 / 200 = 0,1 m = <b>10 cm</b>.</details>
+<p><b>5.</b> Une caisse de 10 kg reste immobile sur un sol horizontal alors qu’on la tire horizontalement avec 40 N (g = 10). Calcule f, Rn, R et l’angle de R avec la verticale.</p><details><summary>Corrigé</summary>f = <b>40 N</b> ; Rn = <b>100 N</b>.<br>R = √(100² + 40²) ≈ <b>107,7 N</b>.<br>tan φ = 40 / 100, φ ≈ <b>21,8°</b>.</details>
+<h3>Formules à retenir</h3>
+<p><b>Conditions générales</b></p><div class="f">ΣF = 0 (somme vectorielle)<br>ΣFx = 0<br>ΣFy = 0</div>
+<p><b>Deux forces</b></p><div class="f">F₁ = − F₂ (en vecteurs)<br>F₁ = F₂ (en intensité)</div>
+<p><b>Trois forces</b></p><div class="f">F₁ + F₂ + F₃ = 0<br>F₃ = − (F₁ + F₂)<br>Loi des sinus : F₁ / sin α₁ = F₂ / sin α₂ = F₃ / sin α₃<br>(α₁ : angle entre les deux autres forces, etc.)</div>
+<p><b>Objet suspendu</b></p><div class="f">Un fil vertical : T = m g<br>Deux fils symétriques, angle α avec l’horizontale : T = m g / (2 sin α)<br>Deux fils symétriques, angle β avec la verticale : T = m g / (2 cos β)<br>Écarté par une force horizontale : F = m g tan β ; T = m g / cos β</div>
+<p><b>Plan incliné sans frottement</b></p><div class="f">T = m g sin α (force parallèle au plan)<br>R = m g cos α<br>Force horizontale : F = m g tan α ; R = m g / cos α<br>Ressort parallèle : k Δl = m g sin α</div>
+<p><b>Avec frottement</b></p><div class="f">f = m g sin α (au repos, sans traction)<br>Rn = m g cos α<br>R = √(Rn² + f²)<br>tan φ = f / Rn<br>Coefficient de frottement (à la limite du glissement) : k = f / Rn = tan φ</div>
+
+<p><b>Forces utiles</b></p><div class="f">P = m g<br>T = k Δl<br>Fa = ρ V g</div>
+</template>
+<template id="p4">
+<p><b>Objectifs :</b> calculer le moment d’une force et appliquer le théorème des moments.</p>
+<h3>1. Rotation autour d’un axe fixe</h3>
+<p>Exemples : porte, clé, balançoire, pédalier. Chaque point du solide décrit un cercle centré sur l’axe.</p>
+<p>Une force ne fait <b>pas tourner</b> le solide si sa droite d’action coupe l’axe ou lui est parallèle.</p>
+<h3>2. Moment d’une force</h3>
+<p>Il mesure l’efficacité d’une force à faire tourner. La force est ici dans un plan perpendiculaire à l’axe.</p><svg viewBox="0 0 340 150" style="width:100%;background:#fff;border-radius:10px;font-size:11px" fill="#14213d"><defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs><line x1="50" y1="50" x2="280" y2="50" stroke="#0b3d91" stroke-width="2" /><circle cx="50" cy="50" r="6" fill="#fff" stroke="#14213d" stroke-width="2"/><text x="50" y="35" text-anchor="middle">O</text><line x1="250" y1="50" x2="250" y2="120" stroke="#c0392b" stroke-width="2" marker-end="url(#m)"/><text x="266" y="118" text-anchor="middle">F</text><line x1="50" y1="85" x2="250" y2="85" stroke="#667" stroke-width="2" stroke-dasharray="4"/><text x="150" y="102" text-anchor="middle">d (bras de levier)</text><text x="170" y="142" text-anchor="middle">M = F × d</text></svg>
+<div class="f">M = F × d<br>M en N·m, F en N, d en m<br>d : distance perpendiculaire de l’axe à la droite d’action</div>
+<p>On choisit un sens positif : M &gt; 0 si la force fait tourner dans ce sens, M &lt; 0 dans le sens contraire.</p>
+<h3>3. Force inclinée</h3><svg viewBox="0 0 340 160" style="width:100%;background:#fff;border-radius:10px;font-size:11px" fill="#14213d"><defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs><line x1="40" y1="60" x2="240" y2="60" stroke="#0b3d91" stroke-width="2" /><circle cx="40" cy="60" r="6" fill="#fff" stroke="#14213d" stroke-width="2"/><line x1="240" y1="60" x2="295" y2="128" stroke="#c0392b" stroke-width="2" marker-end="url(#m)"/><text x="305" y="122" text-anchor="middle">F</text><line x1="240" y1="60" x2="300" y2="60" stroke="#667" stroke-width="2" stroke-dasharray="4"/><text x="270" y="75" text-anchor="middle">θ</text><line x1="40" y1="60" x2="147" y2="54" stroke="#999" stroke-width="2" stroke-dasharray="4"/><text x="140" y="130" text-anchor="middle">M = F × OA × sin θ</text><text x="232" y="48" text-anchor="middle">A</text></svg>
+<p>Le bras de levier est d = OA × sin θ. L’effet est maximal quand la force est perpendiculaire à OA.</p>
+<h3>4. Couple de forces</h3>
+<p>Deux forces parallèles, de même intensité et de sens contraires, sur des droites différentes (volant, robinet).</p><svg viewBox="0 0 340 140" style="width:100%;background:#fff;border-radius:10px;font-size:11px" fill="#14213d"><defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs><circle cx="170" cy="70" r="50" fill="#dde7f8" stroke="#0b3d91"/><circle cx="170" cy="70" r="6" fill="#fff" stroke="#14213d" stroke-width="2"/><line x1="120" y1="70" x2="120" y2="15" stroke="#c0392b" stroke-width="2" marker-end="url(#m)"/><line x1="220" y1="70" x2="220" y2="125" stroke="#c0392b" stroke-width="2" marker-end="url(#m)"/><text x="105" y="30" text-anchor="middle">F</text><text x="236" y="118" text-anchor="middle">F′</text><line x1="120" y1="70" x2="220" y2="70" stroke="#667" stroke-width="2" stroke-dasharray="4"/><text x="170" y="92" text-anchor="middle">D</text></svg>
+<div class="f">M(couple) = F × D<br>D : distance entre les deux droites d’action</div>
+<h3>5. Théorème des moments</h3>
+<p>Un solide mobile autour d’un axe fixe est en équilibre si la somme algébrique des moments des forces par rapport à cet axe est nulle.</p>
+<div class="f">ΣM = 0<br>Moments dans un sens = moments dans l’autre sens</div>
+<p>De plus, la somme des forces est nulle : cela permet de trouver la <b>réaction de l’axe</b>.</p>
+<h3>6. Les leviers</h3><svg viewBox="0 0 340 150" style="width:100%;background:#fff;border-radius:10px;font-size:11px" fill="#14213d"><defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs><line x1="30" y1="70" x2="310" y2="70" stroke="#0b3d91" stroke-width="2" /><path d="M120 72l-16 28h32z" fill="#667"/><text x="120" y="115" text-anchor="middle">O</text><line x1="40" y1="70" x2="40" y2="130" stroke="#c0392b" stroke-width="2" marker-end="url(#m)"/><text x="58" y="128" text-anchor="middle">F₁</text><line x1="290" y1="70" x2="290" y2="130" stroke="#c0392b" stroke-width="2" marker-end="url(#m)"/><text x="272" y="128" text-anchor="middle">F₂</text><text x="80" y="62" text-anchor="middle">d₁</text><text x="205" y="62" text-anchor="middle">d₂</text><text x="170" y="25" text-anchor="middle">F₁ × d₁ = F₂ × d₂</text></svg>
+<div class="f"><b>Inter-appui</b> : axe entre les deux forces (ciseaux, balançoire).<br><b>Inter-résistant</b> : résistance au milieu (brouette).<br><b>Inter-moteur</b> : force motrice au milieu (pince à épiler).</div>
+<h3>Méthode</h3>
+<p>1. Choisir le système et l’axe.<br>2. Faire l’inventaire des forces.<br>3. Trouver chaque bras de levier.<br>4. Choisir le sens positif.<br>5. Écrire ΣM = 0, puis ΣF = 0 si nécessaire.</p>
+<h3>Exercices</h3>
+<p><b>1.</b> Une force de 20 N agit à 30 cm de l’axe, perpendiculairement. Calcule son moment.</p><details><summary>Corrigé</summary>M = 20 × 0,3 = <b>6 N·m</b>.</details>
+<p><b>2.</b> Une force de 50 N est appliquée à 40 cm de l’axe et fait 30° avec la barre. Calcule M.</p><details><summary>Corrigé</summary>M = 50 × 0,4 × sin 30° = <b>10 N·m</b>.</details>
+<p><b>3.</b> Un enfant de 300 N est à 1,2 m de l’axe d’une balançoire. Où placer un enfant de 450 N ?</p><details><summary>Corrigé</summary>300 × 1,2 = 450 × d, donc d = <b>0,8 m</b>, de l’autre côté.</details>
+<p><b>4.</b> Une barre homogène de 2 m et de poids 40 N, articulée en O à un bout, est tenue horizontale par une force verticale à l’autre bout. Calcule F et la réaction en O.</p><details><summary>Corrigé</summary>F × 2 = 40 × 1, donc F = <b>20 N</b>.<br>R = 40 − 20 = <b>20 N</b>, vers le haut.</details>
+<p><b>5.</b> On ajoute à cette barre une charge de 60 N à 1,5 m de O. Calcule F et R.</p><details><summary>Corrigé</summary>F × 2 = 40 × 1 + 60 × 1,5 = 130, donc F = <b>65 N</b>.<br>R = 100 − 65 = <b>35 N</b>.</details>
+<p><b>6.</b> La même barre sans charge est tenue horizontale par un fil, à son bout, faisant 30° avec elle. Calcule T.</p><details><summary>Corrigé</summary>T × 2 × sin 30° = 40 × 1, donc <b>T = 40 N</b>.</details>
+<p><b>7.</b> On tourne un volant avec un couple de deux forces de 15 N distantes de 20 cm. Calcule le moment.</p><details><summary>Corrigé</summary>M = 15 × 0,2 = <b>3 N·m</b>.</details>
+<p><b>8.</b> Sur une balance romaine, un objet à 5 cm de l’axe est équilibré par 0,5 kg placé à 30 cm. Quelle est sa masse ? (On néglige la barre.)</p><details><summary>Corrigé</summary>m × 5 = 0,5 × 30, donc m = <b>3 kg</b>.</details>
+<h3>Formules à retenir</h3>
+<p><b>Moment</b></p><div class="f">M = F × d<br>F = M / d<br>d = M / F<br>d = OA × sin θ<br>M = F × OA × sin θ<br>M = 0 si la droite d’action coupe l’axe</div>
+<p><b>Couple</b></p><div class="f">M = F × D<br>F = M / D<br>D = M / F</div>
+<p><b>Équilibre</b></p><div class="f">ΣM = 0<br>ΣF = 0<br>M₁ + M₂ + M₃ + … = 0<br>F₁ d₁ = F₂ d₂<br>F₂ = F₁ d₁ / d₂<br>d₂ = F₁ d₁ / F₂<br>Plusieurs forces : F₁d₁ + F₂d₂ = F₃d₃</div>
+<p><b>Balances et pesées</b></p><div class="f">m₁ d₁ = m₂ d₂<br>m₂ = m₁ d₁ / d₂</div>
+<p><b>Barre homogène</b></p><div class="f">Poids appliqué au milieu : d = L / 2<br>P = m g<br>Tenue par une force verticale au bout : F = P / 2<br>Avec une charge Q à la distance x de l’axe : F = P / 2 + Q x / L<br>Réaction de l’axe : R = P + Q − F<br>Fil au bout, angle θ avec la barre : T = (P / 2 + Q x / L) / sin θ</div>
+<p><b>Treuil et poulies</b></p><div class="f">Treuil : F × L = P × r<br>Poulie fixe : F = P<br>Poulie mobile (brins parallèles) : F = P / 2<br>(frottements et poids de la poulie négligés)</div>
+</template>
+<template id="el1">
+<p><b>Objectifs :</b> comprendre le courant électrique, mesurer et calculer son intensité.</p>
+<h3>1. Le courant électrique</h3>
+<p>C’est un <b>déplacement ordonné de porteurs de charge</b>.</p>
+<div class="f"><b>Dans les métaux</b> : des électrons libres (charge −e).<br><b>Dans les solutions</b> (électrolytes) : des ions positifs et négatifs.</div>
+<p>Les <b>conducteurs</b> (cuivre, aluminium, eau salée) le laissent passer ; les <b>isolants</b> (plastique, verre, bois sec) non.</p>
+<h3>2. Circuit et sens du courant</h3>
+<p>Le courant ne circule que dans un <b>circuit fermé</b> comprenant un générateur. Le sens conventionnel va de la borne + à la borne − à l’extérieur du générateur.</p><svg viewBox="0 0 340 180" style="width:100%;background:#fff;border-radius:10px;font-size:11px" fill="#14213d"><defs><marker id="i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs><path d="M50 40H290V140H50Z" fill="none" stroke="#14213d" stroke-width="2"/><rect x="158" y="32" width="24" height="16" fill="#fff"/><path d="M165 24V56M175 32V48" fill="none" stroke="#14213d" stroke-width="2"/><text x="156" y="22" text-anchor="middle">+</text><text x="186" y="22" text-anchor="middle">−</text><circle cx="170" cy="140" r="15" fill="#fff" stroke="#0b3d91" stroke-width="2"/><text x="170" y="144" text-anchor="middle">×</text><circle cx="290" cy="90" r="15" fill="#fff" stroke="#0b3d91" stroke-width="2"/><text x="290" y="94" text-anchor="middle">A</text><line x1="120" y1="28" x2="70" y2="28" stroke="#c0392b" stroke-width="2" marker-end="url(#i)"/><text x="95" y="20" text-anchor="middle">I</text><text x="170" y="172" text-anchor="middle">I sort du + ; les électrons vont en sens inverse</text></svg>
+<h3>3. Les effets du courant</h3>
+<div class="f"><b>Calorifique</b> : fer à repasser.<br><b>Lumineux</b> : lampe.<br><b>Magnétique</b> : électroaimant, moteur.<br><b>Chimique</b> : électrolyse.</div>
+<p>Le courant du secteur est dangereux : ne jamais y faire d’expérience.</p>
+<h3>4. Quantité d’électricité et intensité</h3>
+<p>L’<b>intensité</b> est la quantité d’électricité qui traverse une section du conducteur par seconde.</p>
+<div class="f">I = Q / t<br>Q = N × e<br>I en ampères (A), Q en coulombs (C), t en secondes<br>e = 1,6 × 10⁻¹⁹ C ; N : nombre d’électrons</div>
+<p>Un courant <b>continu</b> garde le même sens ; s’il garde aussi la même intensité, il est constant.</p>
+<h3>5. Mesurer l’intensité</h3>
+<p>On branche un <b>ampèremètre en série</b> : le courant entre par la borne A (ou +) et sort par COM. Jamais directement aux bornes d’un générateur. On commence par le <b>plus grand calibre</b>.</p>
+<div class="f">I = calibre × lecture / nombre de divisions de l’échelle<br>Incertitude : ΔI = classe × calibre / 100<br>Précision : ΔI / I</div>
+<h3>6. Lois des intensités</h3>
+<p><b>En série</b>, l’intensité est la même partout.</p><svg viewBox="0 0 340 170" style="width:100%;background:#fff;border-radius:10px;font-size:11px" fill="#14213d"><defs><marker id="i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs><path d="M40 40H300V130H40Z" fill="none" stroke="#14213d" stroke-width="2"/><rect x="158" y="32" width="24" height="16" fill="#fff"/><path d="M165 24V56M175 32V48" fill="none" stroke="#14213d" stroke-width="2"/><text x="156" y="22" text-anchor="middle">+</text><text x="186" y="22" text-anchor="middle">−</text><circle cx="100" cy="130" r="15" fill="#fff" stroke="#0b3d91" stroke-width="2"/><text x="100" y="134" text-anchor="middle">×</text><circle cx="240" cy="130" r="15" fill="#fff" stroke="#0b3d91" stroke-width="2"/><text x="240" y="134" text-anchor="middle">×</text><circle cx="40" cy="85" r="15" fill="#fff" stroke="#0b3d91" stroke-width="2"/><text x="40" y="89" text-anchor="middle">A1</text><circle cx="300" cy="85" r="15" fill="#fff" stroke="#0b3d91" stroke-width="2"/><text x="300" y="89" text-anchor="middle">A2</text><text x="170" y="160" text-anchor="middle">Série : I₁ = I₂</text></svg>
+<p><b>En dérivation</b> : la somme des intensités qui arrivent à un <b>nœud</b> est égale à la somme de celles qui en repartent.</p><svg viewBox="0 0 340 200" style="width:100%;background:#fff;border-radius:10px;font-size:11px" fill="#14213d"><defs><marker id="i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs><path d="M40 40H300V100H40Z M80 100V160H260V100" fill="none" stroke="#14213d" stroke-width="2"/><rect x="158" y="32" width="24" height="16" fill="#fff"/><path d="M165 24V56M175 32V48" fill="none" stroke="#14213d" stroke-width="2"/><text x="156" y="22" text-anchor="middle">+</text><text x="186" y="22" text-anchor="middle">−</text><circle cx="170" cy="100" r="15" fill="#fff" stroke="#0b3d91" stroke-width="2"/><text x="170" y="104" text-anchor="middle">×</text><circle cx="170" cy="160" r="15" fill="#fff" stroke="#0b3d91" stroke-width="2"/><text x="170" y="164" text-anchor="middle">×</text><line x1="45" y1="92" x2="75" y2="92" stroke="#c0392b" stroke-width="2" marker-end="url(#i)"/><text x="60" y="84" text-anchor="middle">I</text><line x1="95" y1="90" x2="130" y2="90" stroke="#c0392b" stroke-width="2" marker-end="url(#i)"/><text x="112" y="82" text-anchor="middle">I₁</text><line x1="95" y1="172" x2="135" y2="172" stroke="#c0392b" stroke-width="2" marker-end="url(#i)"/><text x="115" y="188" text-anchor="middle">I₂</text><text x="285" y="150" text-anchor="middle">I = I₁ + I₂</text></svg>
+<h3>Exercices</h3>
+<p><b>1.</b> 120 C traversent un fil en 1 minute. Calcule I.</p><details><summary>Corrigé</summary>I = 120 / 60 = <b>2 A</b>.</details>
+<p><b>2.</b> Un courant de 0,5 A circule pendant 2 min. Calcule Q et le nombre d’électrons.</p><details><summary>Corrigé</summary>Q = 0,5 × 120 = <b>60 C</b>.<br>N = 60 / (1,6 × 10⁻¹⁹) = <b>3,75 × 10²⁰</b>.</details>
+<p><b>3.</b> Calibre 5 A, échelle de 100 divisions, aiguille sur 40. Calcule I.</p><details><summary>Corrigé</summary>I = 5 × 40 / 100 = <b>2 A</b>.</details>
+<p><b>4.</b> Pour cette mesure, la classe est 1,5. Calcule ΔI et la précision.</p><details><summary>Corrigé</summary>ΔI = 1,5 × 5 / 100 = <b>0,075 A</b>.<br>ΔI / I = 0,075 / 2 ≈ <b>3,75 %</b>.</details>
+<p><b>5.</b> Un courant de 3 A arrive à un nœud et se partage en deux. L’un vaut 1,2 A. Calcule l’autre.</p><details><summary>Corrigé</summary>3 − 1,2 = <b>1,8 A</b>.</details>
+<p><b>6.</b> Une batterie de 4000 mAh alimente un appareil consommant 200 mA. Calcule Q en coulombs et la durée.</p><details><summary>Corrigé</summary>Q = 4 × 3600 = <b>14 400 C</b>.<br>t = 4000 / 200 = <b>20 h</b>.</details>
+<h3>Formules à retenir</h3>
+<p><b>Intensité</b></p><div class="f">I = Q / t<br>Q = I × t<br>t = Q / I</div>
+<p><b>Électrons</b></p><div class="f">Q = N e<br>N = Q / e<br>N = I t / e<br>I = N e / t</div>
+<p><b>Conversions</b></p><div class="f">1 mA = 0,001 A<br>1 µA = 0,000001 A<br>1 kA = 1000 A<br>1 Ah = 3600 C<br>1 mAh = 3,6 C<br>1 min = 60 s ; 1 h = 3600 s</div>
+<p><b>Ampèremètre</b></p><div class="f">I = C × n / n₀<br>C : calibre ; n : lecture ; n₀ : échelle<br>ΔI = classe × C / 100<br>Précision = ΔI / I × 100 (%)<br>I − ΔI ≤ valeur vraie ≤ I + ΔI</div>
+<p><b>Série</b></p><div class="f">I = I₁ = I₂ = I₃</div>
+<p><b>Dérivation</b></p><div class="f">I = I₁ + I₂ + I₃<br>I₁ = I − I₂ − I₃<br>Somme des intensités entrantes = somme des sortantes<br>n branches identiques : I₁ = I / n</div>
+<p><b>Batterie</b></p><div class="f">Capacité = I × t<br>durée = capacité / I</div>
+<p><b>Densité de courant</b></p><div class="f">J = I / S<br>I = J × S<br>S = π d² / 4 (fil rond)</div>
+</template>
+<template id="el2">
+<h3>I. L’oscillographe</h3>
+<p>C’est un appareil qui permet de <b>visualiser</b> et de mesurer des tensions.</p>
+<h4>1. Schéma (tube cathodique)</h4><svg viewBox="0 0 340 170" style="width:100%;background:#fff;border-radius:10px;font-size:10px" fill="#14213d"><defs><marker id="u" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs><path d="M15 55H170L325 15V135L170 95H15Z" fill="none" stroke="#14213d" stroke-width="2"/><rect x="22" y="62" width="26" height="26" fill="#dde7f8" stroke="#0b3d91"/><rect x="60" y="58" width="10" height="34" fill="#dde7f8" stroke="#0b3d91"/><rect x="82" y="62" width="18" height="26" fill="#dde7f8" stroke="#0b3d91"/><rect x="130" y="58" width="34" height="7" fill="#dde7f8" stroke="#0b3d91"/><rect x="130" y="85" width="34" height="7" fill="#dde7f8" stroke="#0b3d91"/><rect x="185" y="62" width="30" height="26" fill="#dde7f8" stroke="#0b3d91"/><path d="M48 75H235L320 45" fill="none" stroke="#c0392b" stroke-width="2"/><text x="35" y="108" text-anchor="middle">1</text><text x="65" y="108" text-anchor="middle">2</text><text x="91" y="108" text-anchor="middle">3</text><text x="147" y="108" text-anchor="middle">4</text><text x="200" y="108" text-anchor="middle">5</text><text x="318" y="150" text-anchor="middle">6</text><text x="170" y="165" text-anchor="middle">tube vidé d’air</text></svg>
+<h4>2. Principales parties</h4>
+<div class="f">1. Filament et cathode<br>2. Wehnelt<br>3. Anodes<br>4. Plaques de déviation verticale (Y)<br>5. Plaques de déviation horizontale (X)<br>6. Écran fluorescent</div>
+<h4>3. Rôles</h4>
+<p>• Le filament chauffe la cathode, qui émet des électrons.<br>• Le wehnelt règle leur nombre, donc la <b>luminosité</b>.<br>• Les anodes les accélèrent et les concentrent (<b>netteté</b>).<br>• Les plaques Y les dévient de haut en bas, les plaques X de gauche à droite.<br>• L’écran donne un point lumineux, le <b>spot</b>.</p>
+<h4>3-a. Principe de fonctionnement</h4>
+<p>Un faisceau d’électrons traverse le vide et frappe l’écran. Une tension entre deux plaques crée un champ qui dévie le faisceau vers la plaque positive. La <b>déviation est proportionnelle à la tension</b>. La <b>base de temps</b> (balayage) déplace le spot horizontalement à vitesse constante : on voit alors la tension varier au cours du temps.</p>
+<h3>II. La tension entre deux points</h3>
+<h4>1. Notion de tension</h4>
+<p>La tension U<sub>AB</sub> traduit la différence d’état électrique entre les points A et B. Elle se mesure en <b>volts (V)</b>. Elle peut exister sans courant (pile non branchée).</p>
+<h4>2. Mise en évidence et position du spot</h4>
+<p>On relie A à l’entrée Y et B à la masse, sans balayage.</p><svg viewBox="0 0 340 115" style="width:100%;background:#fff;border-radius:10px;font-size:10px" fill="#14213d"><defs><marker id="u" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs><path d="M15 5v80M15 5h80" stroke="#ccd" fill="none"/><path d="M31 5v80M15 21h80" stroke="#ccd" fill="none"/><path d="M47 5v80M15 37h80" stroke="#ccd" fill="none"/><path d="M63 5v80M15 53h80" stroke="#ccd" fill="none"/><path d="M79 5v80M15 69h80" stroke="#ccd" fill="none"/><path d="M95 5v80M15 85h80" stroke="#ccd" fill="none"/><text x="55" y="101" text-anchor="middle">U = 0</text><circle cx="55" cy="45" r="4" fill="#0a7"/><path d="M130 5v80M130 5h80" stroke="#ccd" fill="none"/><path d="M146 5v80M130 21h80" stroke="#ccd" fill="none"/><path d="M162 5v80M130 37h80" stroke="#ccd" fill="none"/><path d="M178 5v80M130 53h80" stroke="#ccd" fill="none"/><path d="M194 5v80M130 69h80" stroke="#ccd" fill="none"/><path d="M210 5v80M130 85h80" stroke="#ccd" fill="none"/><text x="170" y="101" text-anchor="middle">U &gt; 0</text><circle cx="170" cy="21" r="4" fill="#0a7"/><path d="M245 5v80M245 5h80" stroke="#ccd" fill="none"/><path d="M261 5v80M245 21h80" stroke="#ccd" fill="none"/><path d="M277 5v80M245 37h80" stroke="#ccd" fill="none"/><path d="M293 5v80M245 53h80" stroke="#ccd" fill="none"/><path d="M309 5v80M245 69h80" stroke="#ccd" fill="none"/><path d="M325 5v80M245 85h80" stroke="#ccd" fill="none"/><text x="285" y="101" text-anchor="middle">U &lt; 0</text><circle cx="285" cy="69" r="4" fill="#0a7"/></svg>
+<p>Spot au centre : U<sub>AB</sub> = 0. Spot vers le haut : U<sub>AB</sub> &gt; 0. Vers le bas : U<sub>AB</sub> &lt; 0. Plus il s’écarte, plus la tension est grande.</p>
+<h4>3. Mesure des tensions</h4>
+<p><b>a. Avec l’oscillographe.</b> Régler d’abord le spot au centre.</p>
+<div class="f">U = Sv × y<br>Sv : sensibilité verticale (V/div) ; y : déviation (div)</div>
+<p><b>b. Avec le voltmètre.</b> Il se branche <b>en dérivation</b>, la borne + vers A et COM vers B. Commencer par le plus grand calibre.</p><svg viewBox="0 0 340 160" style="width:100%;background:#fff;border-radius:10px;font-size:10px" fill="#14213d"><defs><marker id="u" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs><path d="M40 110H300" fill="none" stroke="#14213d" stroke-width="2"/><rect x="130" y="95" width="80" height="30" fill="#dde7f8" stroke="#0b3d91"/><text x="170" y="114" text-anchor="middle">dipôle</text><path d="M80 110V45H260V110" fill="none" stroke="#14213d" stroke-width="2"/><circle cx="170" cy="45" r="15" fill="#fff" stroke="#0b3d91" stroke-width="2"/><text x="170" y="49" text-anchor="middle">V</text><text x="80" y="128" text-anchor="middle">A</text><text x="260" y="128" text-anchor="middle">B</text><text x="145" y="35" text-anchor="middle">+</text><text x="197" y="35" text-anchor="middle">COM</text><line x1="255" y1="145" x2="85" y2="145" stroke="#c0392b" stroke-width="2" marker-end="url(#u)"/><text x="170" y="158" text-anchor="middle">U_AB : flèche de B vers A</text></svg>
+<div class="f">U = calibre × lecture / échelle<br>ΔU = classe × calibre / 100</div>
+<h3>III. La tension, grandeur algébrique</h3>
+<p>Elle peut être positive, négative ou nulle.</p>
+<h4>1. Relation entre U<sub>MN</sub> et U<sub>NM</sub></h4>
+<div class="f">U<sub>MN</sub> = − U<sub>NM</sub></div>
+<h4>2. Représentation</h4>
+<p>U<sub>AB</sub> se représente par une flèche à côté du dipôle, <b>de B vers A</b> (pointe sur A).</p>
+<h3>IV. Propriétés des tensions</h3>
+<h4>1. Additivité</h4>
+<div class="f">U<sub>AC</sub> = U<sub>AB</sub> + U<sub>BC</sub></div>
+<h4>2. Unicité</h4>
+<p>Des dipôles en dérivation entre les mêmes points ont la même tension.</p>
+<h4>3. Fil conducteur</h4>
+<p>La tension aux bornes d’un fil (ou d’un interrupteur fermé) est nulle. Aux bornes d’un interrupteur ouvert, elle peut être non nulle.</p>
+<h3>V. Tension ou différence de potentiel</h3>
+<h4>1. Expression</h4>
+<div class="f">U<sub>AB</sub> = V<sub>A</sub> − V<sub>B</sub></div>
+<p>La <b>masse</b> est le point choisi comme référence : son potentiel est 0 V.</p>
+<h4>2. Convention récepteur et signe</h4>
+<p>Dans un récepteur passif, le courant va du potentiel le plus élevé vers le plus bas. Si I entre par A et sort par B, alors V<sub>A</sub> &gt; V<sub>B</sub> et U<sub>AB</sub> &gt; 0.</p><svg viewBox="0 0 340 100" style="width:100%;background:#fff;border-radius:10px;font-size:10px" fill="#14213d"><defs><marker id="u" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs><path d="M30 45H310" fill="none" stroke="#14213d" stroke-width="2"/><rect x="130" y="30" width="80" height="30" fill="#dde7f8" stroke="#0b3d91"/><line x1="50" y1="45" x2="90" y2="45" stroke="#c0392b" stroke-width="2" marker-end="url(#u)"/><text x="70" y="35" text-anchor="middle">I</text><line x1="230" y1="80" x2="110" y2="80" stroke="#c0392b" stroke-width="2" marker-end="url(#u)"/><text x="100" y="35" text-anchor="middle">A</text><text x="245" y="35" text-anchor="middle">B</text><text x="170" y="95" text-anchor="middle">Récepteur : U_AB et I de sens opposés</text></svg>
+<p>Pour un générateur qui débite, on utilise la convention générateur : la flèche de la tension et le courant ont le même sens.</p>
+<h3>VI. La tension réglable</h3>
+<h4>1. Le rhéostat</h4>
+<p><b>Définition :</b> résistance variable grâce à un curseur. Monté en <b>série</b> (bornes A et C), il règle l’intensité.</p><svg viewBox="0 0 340 110" style="width:100%;background:#fff;border-radius:10px;font-size:10px" fill="#14213d"><defs><marker id="u" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs><path d="M30 70H100M240 70H310" fill="none" stroke="#14213d" stroke-width="2"/><rect x="100" y="58" width="140" height="24" fill="#dde7f8" stroke="#0b3d91"/><line x1="190" y1="20" x2="190" y2="58" stroke="#c0392b" stroke-width="2" marker-end="url(#u)"/><path d="M190 20H310" fill="none" stroke="#14213d" stroke-width="2"/><text x="100" y="100" text-anchor="middle">A</text><text x="240" y="100" text-anchor="middle">B</text><text x="205" y="40" text-anchor="middle">C (curseur)</text></svg>
+<h4>2. Le potentiomètre (diviseur de tension)</h4>
+<p>On utilise les trois bornes : le générateur entre A et B, on recueille U entre C et B. La tension varie de 0 à E.</p><svg viewBox="0 0 340 170" style="width:100%;background:#fff;border-radius:10px;font-size:10px" fill="#14213d"><defs><marker id="u" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs><path d="M40 30H250V60M250 150H40V30M250 90V150" fill="none" stroke="#14213d" stroke-width="2"/><rect x="238" y="60" width="24" height="70" fill="#dde7f8" stroke="#0b3d91"/><line x1="300" y1="95" x2="262" y2="95" stroke="#c0392b" stroke-width="2" marker-end="url(#u)"/><path d="M300 95V150H250" fill="none" stroke="#14213d" stroke-width="2"/><text x="40" y="95" text-anchor="middle">E (générateur)</text><text x="225" y="65" text-anchor="middle">A</text><text x="225" y="135" text-anchor="middle">B</text><text x="285" y="85" text-anchor="middle">C</text><text x="315" y="125" text-anchor="middle">U</text></svg>
+<h3>Points en plus : tension alternative</h3>
+<div class="f">T = Sh × x (Sh : balayage ; x : divisions d’une période)<br>f = 1 / T<br>U efficace = U max / √2 (tension sinusoïdale)</div>
+<p>Un voltmètre en mode alternatif indique la valeur efficace. Ne jamais manipuler sur le secteur.</p>
+<h3>Exercices</h3>
+<p><b>1.</b> Sv = 2 V/div, le spot monte de 3 divisions. Calcule U.</p><details><summary>Corrigé</summary>U = 2 × 3 = <b>6 V</b>.</details>
+<p><b>2.</b> Voltmètre : calibre 10 V, échelle 100, lecture 45, classe 2. Calcule U et ΔU.</p><details><summary>Corrigé</summary>U = <b>4,5 V</b> ; ΔU = <b>0,2 V</b>.</details>
+<p><b>3.</b> U_AB = 6 V et U_BC = −2 V. Calcule U_AC et U_CA.</p><details><summary>Corrigé</summary>U_AC = <b>4 V</b> ; U_CA = <b>−4 V</b>.</details>
+<p><b>4.</b> V_A = 12 V et V_B = 5 V. Calcule U_AB et U_BA.</p><details><summary>Corrigé</summary>U_AB = <b>7 V</b> ; U_BA = <b>−7 V</b>.</details>
+<p><b>5.</b> Deux lampes en série sur 12 V ; la première a 7 V. Tension de la seconde ?</p><details><summary>Corrigé</summary>12 − 7 = <b>5 V</b>.</details>
+<p><b>6.</b> Sv = 5 V/div, amplitude 2 div ; Sh = 5 ms/div, période 4 div. Calcule U max, U efficace, T et f.</p><details><summary>Corrigé</summary>U max = <b>10 V</b> ; U eff ≈ <b>7,07 V</b> ; T = <b>20 ms</b> ; f = <b>50 Hz</b>.</details>
+<h3>Formules à retenir</h3>
+<p><b>Oscillographe</b></p><div class="f">U = Sv × y<br>y = U / Sv<br>Sv = U / y<br>T = Sh × x<br>f = 1 / T<br>U max = U eff × √2</div>
+<p><b>Voltmètre</b></p><div class="f">U = C × n / n₀<br>ΔU = classe × C / 100<br>Précision = ΔU / U × 100 (%)</div>
+<p><b>Potentiel</b></p><div class="f">U_AB = V_A − V_B<br>V_A = U_AB + V_B<br>U_AB = − U_BA<br>U_AA = 0</div>
+<p><b>Lois</b></p><div class="f">Série : U = U₁ + U₂ + U₃<br>Dérivation : U = U₁ = U₂<br>Maille : somme algébrique des tensions = 0<br>Fil : U = 0</div>
+<p><b>Potentiomètre à vide</b></p><div class="f">U_CB = E × R_CB / R_AB<br>0 ≤ U ≤ E</div>
+</template>
+<template id="c1">
+<p><b>Objectif :</b> comprendre ce qu’est un élément chimique grâce à l’exemple du cuivre.</p>
+<h3>1. Où trouve-t-on le cuivre ?</h3>
+<p>Le cuivre est un métal de couleur rouge orangé. On le trouve dans les fils électriques, les casseroles, les tuyaux et les objets d’art. Il conduit très bien le courant et la chaleur. Il se trouve aussi dans des minerais, et même en petite quantité dans notre corps.</p>
+<h3>2. Des expériences sur le cuivre</h3>
+<p><i>À regarder seulement : l’acide nitrique et le gaz roux sont dangereux. Seul le professeur manipule, sous une hotte.</i></p>
+<p><b>Expérience 1 : cuivre + acide nitrique.</b> Le métal disparaît, la solution devient bleue (ions Cu²⁺) et un gaz roux se dégage (NO₂).</p>
+<div class="f">Cu + 4 HNO₃ → Cu(NO₃)₂ + 2 NO₂ + 2 H₂O</div>
+<p><b>Expérience 2 : on ajoute de la soude.</b> Un précipité bleu apparaît : l’hydroxyde de cuivre II.</p>
+<div class="f">Cu²⁺ + 2 OH⁻ → Cu(OH)₂</div>
+<p><b>Expérience 3 : on chauffe le précipité.</b> Il devient noir : c’est l’oxyde de cuivre II.</p>
+<div class="f">Cu(OH)₂ → CuO + H₂O</div>
+<p><b>Expérience 4 : on chauffe fortement l’oxyde avec du carbone.</b> On retrouve le métal rouge.</p>
+<div class="f">2 CuO + C → 2 Cu + CO₂</div>
+<h3>3. Le cycle du cuivre</h3><svg viewBox="0 0 340 250" style="width:100%;background:#fff;border-radius:10px;font-size:11px" fill="#14213d" text-anchor="middle"><rect x="120" y="10" width="100" height="38" rx="8" fill="#f2c29b" stroke="#14213d"/><text x="170" y="26">Cu</text><text x="170" y="41">métal rouge</text><rect x="232" y="105" width="100" height="38" rx="8" fill="#bfe0f7" stroke="#14213d"/><text x="282" y="121">Cu²⁺</text><text x="282" y="136">solution bleue</text><rect x="120" y="200" width="100" height="38" rx="8" fill="#9fd0f5" stroke="#14213d"/><text x="170" y="216">Cu(OH)₂</text><text x="170" y="231">précipité bleu</text><rect x="8" y="105" width="100" height="38" rx="8" fill="#bbb" stroke="#14213d"/><text x="58" y="121">CuO</text><text x="58" y="136">solide noir</text><text x="262" y="70" fill="#c0392b">1. + HNO₃ ↘</text><text x="262" y="185" fill="#c0392b">2. + soude ↙</text><text x="75" y="185" fill="#c0392b">↖ 3. chauffer</text><text x="75" y="70" fill="#c0392b">↗ 4. + C</text><text x="170" y="128">L’élément</text><text x="170" y="143">cuivre reste</text></svg>
+<p>Le cuivre change d’apparence : métal, ion, hydroxyde, oxyde. Pourtant, il est toujours là, puisqu’on le récupère à la fin.</p>
+<h3>4. La notion d’élément chimique</h3>
+<p>Un <b>élément chimique</b> est ce qui est commun à un corps simple, à ses ions et à tous les composés qui le contiennent.</p>
+<div class="f"><b>Corps simple</b> : un seul élément (Cu, O₂, Fe).<br><b>Corps composé</b> : plusieurs éléments (CuO, H₂O).<br><b>Loi de conservation</b> : au cours d’une réaction chimique, les éléments se conservent ; aucun n’est créé ni détruit.</div>
+<p>Chaque élément a un nom, un <b>symbole</b> et un <b>numéro atomique Z</b> (nombre de protons). Cuivre : Cu, Z = 29.</p>
+<h3>5. L’atome et l’ion</h3><svg viewBox="0 0 340 170" style="width:100%;background:#fff;border-radius:10px;font-size:11px" fill="#14213d" text-anchor="middle"><circle cx="170" cy="80" r="62" fill="none" stroke="#999" stroke-dasharray="4"/><circle cx="170" cy="80" r="28" fill="#f2c29b" stroke="#14213d"/><text x="170" y="76">29 p</text><text x="170" y="91">34 n</text><circle cx="232" cy="80" r="5" fill="#0b3d91"/><circle cx="108" cy="80" r="5" fill="#0b3d91"/><text x="170" y="162">Atome de cuivre 63 : noyau et 29 électrons autour</text></svg>
+<div class="f">Z : nombre de protons<br>A : nombre de nucléons (protons + neutrons)<br>N = A − Z : nombre de neutrons<br>Atome neutre : nombre d’électrons = Z</div>
+<p>L’ion Cu²⁺ a perdu 2 électrons. Son noyau ne change pas : c’est toujours l’élément cuivre.</p>
+<p><b>Isotopes</b> : atomes de même Z mais de A différents. Le cuivre naturel contient environ 69 % de cuivre 63 et 31 % de cuivre 65.</p>
+<h3>6. Reconnaître l’ion cuivre II</h3>
+<p>La solution est souvent bleue, et la soude donne un précipité bleu.</p>
+<h3>7. À retenir en plus</h3>
+<p>Dans l’air humide, un vieux toit en cuivre devient vert (vert-de-gris). Le fer plongé dans une solution bleue se couvre de cuivre :</p>
+<div class="f">Fe + Cu²⁺ → Fe²⁺ + Cu</div>
+<h3>Exercices</h3>
+<p><b>1.</b> Donne la composition de l’atome de cuivre 65 (Z = 29).</p><details><summary>Corrigé</summary><b>29 protons, 36 neutrons, 29 électrons</b>.</details>
+<p><b>2.</b> Combien de protons et d’électrons possède Cu²⁺ ?</p><details><summary>Corrigé</summary><b>29 protons et 27 électrons</b>.</details>
+<p><b>3.</b> Équilibre : Cu + O₂ → CuO.</p><details><summary>Corrigé</summary><b>2 Cu + O₂ → 2 CuO</b>.</details>
+<p><b>4.</b> Quelle masse de CuO obtient-on avec 6,35 g de cuivre ? (Cu = 63,5 ; O = 16)</p><details><summary>Corrigé</summary>n = 6,35 / 63,5 = 0,1 mol.<br>m = 0,1 × 79,5 = <b>7,95 g</b>.</details>
+<p><b>5.</b> Calcule le pourcentage en masse de cuivre dans CuO.</p><details><summary>Corrigé</summary>63,5 / 79,5 × 100 ≈ <b>79,9 %</b>.</details>
+<p><b>6.</b> Au cours de l’expérience 2, le cuivre a-t-il disparu ?</p><details><summary>Corrigé</summary>Non. L’<b>élément cuivre</b> est passé de l’ion Cu²⁺ au précipité Cu(OH)₂.</details>
+<h3>Formules à retenir</h3>
+<p><b>Espèces du cuivre</b></p><div class="f">Cu : métal<br>Cu⁺ : ion cuivre I<br>Cu²⁺ : ion cuivre II<br>CuO : oxyde de cuivre II (noir)<br>Cu₂O : oxyde de cuivre I (rouge)<br>Cu(OH)₂ : hydroxyde de cuivre II<br>CuSO₄ : sulfate de cuivre II (blanc anhydre, bleu hydraté)<br>Cu(NO₃)₂ : nitrate de cuivre II<br>CuCl₂ : chlorure de cuivre II</div>
+<p><b>Atome</b></p><div class="f">A = Z + N<br>N = A − Z<br>électrons d’un ion X²⁺ = Z − 2</div>
+<p><b>Calculs (si déjà vus en classe)</b></p><div class="f">n = m / M<br>m = n × M<br>% élément = masse de l’élément / masse du composé × 100</div>
+</template>
+<template id="c2">
+<p><b>Objectifs :</b> connaître la structure de l’atome et compter les atomes avec la mole.</p>
+<h3>1. Qu’est-ce qu’un atome ?</h3>
+<p>La matière est faite de particules très petites : les <b>atomes</b>. Un atome a un diamètre d’environ 10⁻¹⁰ m. Il comprend un <b>noyau</b> au centre et des <b>électrons</b> qui se déplacent autour.</p>
+<h3>2. Le noyau</h3>
+<p>Il contient des <b>nucléons</b> : les protons (charge positive) et les neutrons (sans charge).</p>
+<div class="f">Proton : charge +e ; masse 1,67 × 10⁻²⁷ kg<br>Neutron : charge 0 ; masse 1,67 × 10⁻²⁷ kg<br>Électron : charge −e ; masse 9,1 × 10⁻³¹ kg<br>e = 1,6 × 10⁻¹⁹ C</div>
+<p>L’atome est <b>neutre</b> : il a autant d’électrons que de protons. L’électron est environ 1836 fois plus léger qu’un proton, donc presque toute la masse est dans le noyau. Le noyau est environ 100 000 fois plus petit que l’atome : l’atome est surtout fait de vide.</p>
+<h3>3. Représenter un noyau</h3>
+<div class="f">ᴬ<sub>Z</sub>X<br>X : symbole ; Z : numéro atomique (protons)<br>A : nombre de masse (nucléons) ; N = A − Z</div>
+<p><b>Isotopes :</b> même Z, mais A différents. Exemple : carbone 12, 13 et 14.</p>
+<h3>4. Les couches électroniques (Z ≤ 18)</h3>
+<p>Les électrons se placent sur des couches. On remplit d’abord K, puis L, puis M.</p>
+<div class="f">K : 2 électrons au maximum<br>L : 8<br>M : 18 (8 au maximum jusqu’à Z = 18)<br>Règle : 2n² électrons sur la couche numéro n</div><svg viewBox="0 0 340 210" style="width:100%;background:#fff;border-radius:10px;font-size:11px" fill="#14213d" text-anchor="middle"><circle cx="170" cy="95" r="18" fill="#f2c29b" stroke="#14213d"/><text x="170" y="99">11+</text><circle cx="170" cy="95" r="35" fill="none" stroke="#999"/><circle cx="205" cy="95" r="4.5" fill="#0b3d91"/><circle cx="135" cy="95" r="4.5" fill="#0b3d91"/><circle cx="170" cy="95" r="58" fill="none" stroke="#999"/><circle cx="228" cy="95" r="4.5" fill="#0b3d91"/><circle cx="211" cy="136" r="4.5" fill="#0b3d91"/><circle cx="170" cy="153" r="4.5" fill="#0b3d91"/><circle cx="129" cy="136" r="4.5" fill="#0b3d91"/><circle cx="112" cy="95" r="4.5" fill="#0b3d91"/><circle cx="129" cy="54" r="4.5" fill="#0b3d91"/><circle cx="170" cy="37" r="4.5" fill="#0b3d91"/><circle cx="211" cy="54" r="4.5" fill="#0b3d91"/><circle cx="170" cy="95" r="82" fill="none" stroke="#999"/><circle cx="252" cy="95" r="4.5" fill="#0b3d91"/><text x="170" y="200">Atome de sodium : (K)² (L)⁸ (M)¹</text></svg>
+<p>La dernière couche occupée est la <b>couche externe</b>.</p>
+<h3>5. Les ions</h3>
+<p>Un atome qui <b>perd</b> des électrons devient un <b>cation</b> (+). S’il en <b>gagne</b>, il devient un <b>anion</b> (−). Le noyau ne change pas. Les atomes tendent à avoir la couche externe saturée : Na donne Na⁺, Cl donne Cl⁻.</p>
+<h3>6. La mole d’atomes</h3>
+<p>Les atomes sont trop petits pour être comptés un à un. On les compte par paquets : les <b>moles</b>.</p>
+<div class="f">Une mole contient 6,02 × 10²³ entités.<br>Constante d’Avogadro : N<sub>A</sub> = 6,02 × 10²³ mol⁻¹</div>
+<h3>7. La masse molaire atomique</h3>
+<p>C’est la masse d’une mole d’atomes, en g/mol.</p>
+<div class="f">H = 1 ; C = 12 ; N = 14 ; O = 16 ; Na = 23<br>Al = 27 ; S = 32 ; Cl = 35,5 ; Fe = 56 ; Cu = 63,5</div>
+<p>Pour un élément naturel, on tient compte des proportions des isotopes.</p>
+<div class="f">n = m / M<br>n = N / N<sub>A</sub></div><svg viewBox="0 0 340 90" style="width:100%;background:#fff;border-radius:10px;font-size:11px" fill="#14213d" text-anchor="middle"><rect x="8" y="25" width="84" height="40" rx="8" fill="#dde7f8" stroke="#0b3d91"/><text x="50" y="42">Masse</text><text x="50" y="57">m (g)</text><rect x="128" y="25" width="84" height="40" rx="8" fill="#dde7f8" stroke="#0b3d91"/><text x="170" y="42">Quantité</text><text x="170" y="57">n (mol)</text><rect x="248" y="25" width="84" height="40" rx="8" fill="#dde7f8" stroke="#0b3d91"/><text x="290" y="42">Nombre</text><text x="290" y="57">N (atomes)</text><text x="110" y="18">÷ M →</text><text x="230" y="18">× N<tspan font-size="8">A</tspan> →</text><text x="110" y="83">← × M</text><text x="230" y="83">← ÷ N<tspan font-size="8">A</tspan></text></svg>
+<h3>Exercices</h3>
+<p><b>1.</b> Donne la composition de l’atome de chlore (Z = 17, A = 35).</p><details><summary>Corrigé</summary><b>17 protons, 18 neutrons, 17 électrons</b>.</details>
+<p><b>2.</b> Écris la structure électronique de Na (Z = 11). Combien d’électrons a Na⁺ ?</p><details><summary>Corrigé</summary>(K)²(L)⁸(M)¹. Na⁺ a <b>10 électrons</b>.</details>
+<p><b>3.</b> Combien d’atomes y a-t-il dans 2 mol de fer ?</p><details><summary>Corrigé</summary>N = 2 × 6,02 × 10²³ = <b>1,204 × 10²⁴</b>.</details>
+<p><b>4.</b> Calcule n et N pour 5,4 g d’aluminium.</p><details><summary>Corrigé</summary>n = 5,4 / 27 = <b>0,2 mol</b>.<br>N = 0,2 × 6,02 × 10²³ ≈ <b>1,2 × 10²³</b>.</details>
+<p><b>5.</b> Calcule la masse d’un atome de carbone 12.</p><details><summary>Corrigé</summary>m = 12 / (6,02 × 10²³) ≈ <b>1,99 × 10⁻²³ g</b>.</details>
+<p><b>6.</b> Le chlore contient 75 % de Cl 35 et 25 % de Cl 37. Calcule M.</p><details><summary>Corrigé</summary>M = 0,75 × 35 + 0,25 × 37 = <b>35,5 g/mol</b>.</details>
+<p><b>7.</b> Quelle est la masse de 3,01 × 10²³ atomes de cuivre ?</p><details><summary>Corrigé</summary>n = 0,5 mol, donc m = 0,5 × 63,5 = <b>31,75 g</b>.</details>
+<h3>Formules à retenir</h3>
+<p><b>Noyau</b></p><div class="f">A = Z + N<br>Z = A − N<br>N = A − Z<br>charge du noyau = + Z e<br>charge des électrons = − Z e</div>
+<p><b>Ions</b></p><div class="f">électrons de Xⁿ⁺ = Z − n<br>électrons de Xⁿ⁻ = Z + n</div>
+<p><b>Masses</b></p><div class="f">masse de l’atome ≈ A × 1,67 × 10⁻²⁷ kg<br>m(atome) = M / N<sub>A</sub><br>M = m(atome) × N<sub>A</sub></div>
+<p><b>Quantité de matière</b></p><div class="f">n = m / M<br>m = n × M<br>M = m / n<br>n = N / N<sub>A</sub><br>N = n × N<sub>A</sub><br>N = m × N<sub>A</sub> / M<br>m = N × M / N<sub>A</sub></div>
+<p><b>Isotopes et composition</b></p><div class="f">M = (p₁M₁ + p₂M₂) / 100<br>p₁ + p₂ = 100<br>% massique = masse de l’élément / masse totale × 100</div>
+</template>
+<template id="c3">
+<p><b>Objectifs :</b> comprendre ce qu’est une molécule et calculer des quantités de matière.</p>
+<h3>1. La molécule</h3>
+<p>Une <b>molécule</b> est un groupe d’atomes liés entre eux. Elle est <b>électriquement neutre</b>.</p><svg viewBox="0 0 340 185" style="width:100%;background:#eef2f8;border-radius:10px;font-size:11px" fill="#14213d" text-anchor="middle"><circle cx="45" cy="45" r="11" fill="#fff" stroke="#14213d"/><text x="45" y="49" fill="#14213d">H</text><circle cx="65" cy="45" r="11" fill="#fff" stroke="#14213d"/><text x="65" y="49" fill="#14213d">H</text><text x="55" y="85">H₂</text><circle cx="155" cy="45" r="18" fill="#e05a47" stroke="#14213d"/><text x="155" y="49" fill="#fff">O</text><circle cx="186" cy="45" r="18" fill="#e05a47" stroke="#14213d"/><text x="186" y="49" fill="#fff">O</text><text x="170" y="85">O₂</text><circle cx="263" cy="62" r="11" fill="#fff" stroke="#14213d"/><text x="263" y="66" fill="#14213d">H</text><circle cx="307" cy="62" r="11" fill="#fff" stroke="#14213d"/><text x="307" y="66" fill="#14213d">H</text><circle cx="285" cy="42" r="18" fill="#e05a47" stroke="#14213d"/><text x="285" y="46" fill="#fff">O</text><text x="285" y="88">H₂O</text><circle cx="57" cy="130" r="18" fill="#e05a47" stroke="#14213d"/><text x="57" y="134" fill="#fff">O</text><circle cx="123" cy="130" r="18" fill="#e05a47" stroke="#14213d"/><text x="123" y="134" fill="#fff">O</text><circle cx="90" cy="130" r="18" fill="#444" stroke="#14213d"/><text x="90" y="134" fill="#fff">C</text><text x="90" y="175">CO₂</text><circle cx="250" cy="105" r="11" fill="#fff" stroke="#14213d"/><text x="250" y="109" fill="#14213d">H</text><circle cx="222" cy="133" r="11" fill="#fff" stroke="#14213d"/><text x="222" y="137" fill="#14213d">H</text><circle cx="278" cy="133" r="11" fill="#fff" stroke="#14213d"/><text x="278" y="137" fill="#14213d">H</text><circle cx="250" cy="161" r="11" fill="#fff" stroke="#14213d"/><text x="250" y="165" fill="#14213d">H</text><circle cx="250" cy="133" r="18" fill="#444" stroke="#14213d"/><text x="250" y="137" fill="#fff">C</text><text x="310" y="170">CH₄</text></svg>
+<div class="f"><b>Corps simple</b> : atomes d’un seul élément (H₂, O₂, N₂, O₃).<br><b>Corps composé</b> : atomes d’éléments différents (H₂O, CO₂, CH₄).</div>
+<h3>2. La formule chimique</h3>
+<p>Elle indique les éléments présents et le nombre d’atomes de chacun. H₂O : 2 atomes d’hydrogène et 1 d’oxygène.</p>
+<div class="f"><b>Atomicité</b> : nombre total d’atomes de la molécule.<br>Monoatomique (He), diatomique (O₂), triatomique (CO₂), polyatomique (CH₄).</div>
+<h3>3. La liaison covalente</h3>
+<p>Les atomes s’unissent en <b>mettant en commun des électrons</b>. Un doublet partagé forme une liaison. La <b>valence</b> est le nombre de liaisons qu’un atome forme.</p>
+<div class="f">H : 1 ; O : 2 ; N : 3 ; C : 4 ; Cl : 1<br>H — H ; O = O ; N ≡ N<br>H — O — H ; O = C = O</div>
+<h3>4. La mole de molécules</h3>
+<div class="f">1 mole de molécules = 6,02 × 10²³ molécules</div>
+<p>Une mole d’eau contient 2 moles d’atomes H et 1 mole d’atomes O.</p>
+<h3>5. La masse molaire moléculaire</h3>
+<p>C’est la somme des masses molaires atomiques de tous les atomes de la molécule.</p>
+<div class="f">M(H₂O) = 2 × 1 + 16 = 18 g/mol<br>M(CO₂) = 12 + 2 × 16 = 44 g/mol</div>
+<h3>6. Le volume molaire d’un gaz</h3>
+<p>C’est le volume occupé par une mole de gaz. Dans les mêmes conditions de température et de pression, il est le même pour tous les gaz (loi d’Avogadro-Ampère).</p>
+<div class="f">0 °C et 1 atm (CNTP) : Vm = 22,4 L/mol<br>20 °C et 1 atm : Vm ≈ 24 L/mol</div>
+<h3>7. La densité d’un gaz par rapport à l’air</h3>
+<div class="f">d = M / 29</div>
+<p>Si d &gt; 1, le gaz est plus lourd que l’air ; si d &lt; 1, il est plus léger.</p>
+<h3>Méthode</h3>
+<p>1. Écrire la formule.<br>2. Calculer M.<br>3. Trouver n avec la donnée (masse, volume ou nombre).<br>4. Calculer ce qui est demandé, avec l’unité.</p>
+<h3>Exercices</h3>
+<p><i>Données : H = 1 ; C = 12 ; O = 16 ; S = 32.</i></p>
+<p><b>1.</b> Calcule M pour H₂O, CO₂, H₂SO₄ et C₆H₁₂O₆.</p><details><summary>Corrigé</summary><b>18 ; 44 ; 98 ; 180 g/mol</b>.</details>
+<p><b>2.</b> Calcule n et le nombre de molécules dans 36 g d’eau.</p><details><summary>Corrigé</summary>n = 36 / 18 = <b>2 mol</b> ; N ≈ <b>1,2 × 10²⁴</b>.</details>
+<p><b>3.</b> Quelle est la masse de 11,2 L de dioxygène (CNTP) ?</p><details><summary>Corrigé</summary>n = 0,5 mol ; m = 0,5 × 32 = <b>16 g</b>.</details>
+<p><b>4.</b> Le CO₂ est-il plus lourd que l’air ?</p><details><summary>Corrigé</summary>d = 44 / 29 ≈ <b>1,52</b> : oui.</details>
+<p><b>5.</b> Calcule le pourcentage en masse de carbone dans CH₄.</p><details><summary>Corrigé</summary>12 / 16 × 100 = <b>75 %</b>.</details>
+<p><b>6.</b> Un composé contient 80 % de C et 20 % de H ; M = 30 g/mol. Trouve sa formule.</p><details><summary>Corrigé</summary>x = 80 × 30 / (100 × 12) = 2 ; y = 20 × 30 / 100 = 6 : <b>C₂H₆</b>.</details>
+<p><b>7.</b> Pour 4,4 g de CO₂ (CNTP), calcule n, le volume, le nombre de molécules et d’atomes.</p><details><summary>Corrigé</summary>n = <b>0,1 mol</b> ; V = <b>2,24 L</b>.<br>N ≈ <b>6,02 × 10²²</b> molécules, soit environ <b>1,8 × 10²³</b> atomes.</details>
+<h3>Formules à retenir</h3>
+<p><b>Masse molaire</b></p><div class="f">M(AₓBᵧ) = x M(A) + y M(B)</div>
+<p><b>Avec la masse</b></p><div class="f">n = m / M<br>m = n M<br>M = m / n</div>
+<p><b>Avec le nombre de molécules</b></p><div class="f">n = N / N<sub>A</sub><br>N = n N<sub>A</sub><br>N(atomes) = atomicité × N(molécules)<br>m(molécule) = M / N<sub>A</sub></div>
+<p><b>Avec le volume d’un gaz</b></p><div class="f">n = V / Vm<br>V = n Vm<br>Vm = V / n<br>V = m Vm / M<br>ρ = M / Vm</div>
+<p><b>Densité</b></p><div class="f">d = M / 29<br>M = 29 d<br>d(A/B) = M(A) / M(B)</div>
+<p><b>Composition de CₓHᵧO_z</b></p><div class="f">%C = 12x / M × 100<br>%H = y / M × 100<br>%O = 16z / M × 100<br>12x / %C = y / %H = 16z / %O = M / 100<br>x = %C × M / 1200<br>y = %H × M / 100<br>z = %O × M / 1600</div>
+<p><b>Solutions (en plus)</b></p><div class="f">c = n / V (mol/L)<br>Cm = m / V (g/L)<br>Cm = c × M</div>
+</template>
+<template id="c4">
+<div class="f"><b>Les grands points</b><br>1. L’ion<br>2. Cations et anions<br>3. Noms et formules<br>4. Composés ioniques<br>5. La mole d’ions<br>6. Solutions ioniques<br>7. Tests des ions<br>Exercices et formules</div>
+<h3>1. Qu’est-ce qu’un ion ?</h3>
+<p>Un <b>ion</b> est un atome ou un groupe d’atomes qui a <b>perdu ou gagné</b> un ou plusieurs électrons. Il porte donc une charge électrique. Le noyau ne change pas.</p><svg viewBox="0 0 340 125" style="width:100%;background:#fff;border-radius:10px;font-size:11px" fill="#14213d" text-anchor="middle"><g fill="#f2c29b" stroke="#14213d"><circle cx="45" cy="30" r="22"/><circle cx="45" cy="90" r="22"/></g><g fill="#bfe0f7" stroke="#14213d"><circle cx="225" cy="30" r="22"/><circle cx="225" cy="90" r="22"/></g><text x="45" y="34">Na</text><text x="45" y="94">Na⁺</text><text x="225" y="34">Cl</text><text x="225" y="94">Cl⁻</text><text x="45" y="63">↓</text><text x="225" y="63">↓</text><text x="115" y="63">perd 1 e⁻</text><text x="295" y="63">gagne 1 e⁻</text><text x="115" y="94">cation</text><text x="295" y="94">anion</text></svg>
+<h3>2. Cations et anions</h3>
+<div class="f"><b>Cation</b> : ion positif (électrons perdus).<br><b>Anion</b> : ion négatif (électrons gagnés).<br><b>Monoatomique</b> : un seul atome (Na⁺).<br><b>Polyatomique</b> : plusieurs atomes (SO₄²⁻).</div>
+<h3>3. Les ions à connaître</h3>
+<p><b>Cations</b></p><div class="f">H⁺ hydrogène ; H₃O⁺ oxonium<br>Na⁺ sodium ; K⁺ potassium ; Ag⁺ argent<br>Mg²⁺ magnésium ; Ca²⁺ calcium ; Ba²⁺ baryum<br>Cu²⁺ cuivre II ; Zn²⁺ zinc<br>Fe²⁺ fer II ; Fe³⁺ fer III ; Al³⁺ aluminium<br>NH₄⁺ ammonium</div>
+<p><b>Anions</b></p><div class="f">F⁻ fluorure ; Cl⁻ chlorure ; Br⁻ bromure ; I⁻ iodure<br>O²⁻ oxyde ; S²⁻ sulfure<br>OH⁻ hydroxyde ; NO₃⁻ nitrate<br>SO₄²⁻ sulfate ; CO₃²⁻ carbonate<br>PO₄³⁻ phosphate ; MnO₄⁻ permanganate</div>
+<h3>4. Les composés ioniques</h3>
+<p>Ils associent des cations et des anions. L’ensemble est <b>électriquement neutre</b> : les charges positives compensent les charges négatives.</p>
+<div class="f">NaCl : chlorure de sodium<br>CaCl₂ : chlorure de calcium<br>Na₂SO₄ : sulfate de sodium<br>Al₂(SO₄)₃ : sulfate d’aluminium</div>
+<p>On nomme d’abord l’anion, puis le cation.</p>
+<h3>5. La mole d’ions</h3>
+<div class="f">1 mole d’ions = 6,02 × 10²³ ions</div>
+<p>La masse des électrons est négligeable : la masse molaire d’un ion est celle des atomes qui le forment.</p>
+<div class="f">M(Na⁺) = 23 g/mol<br>M(SO₄²⁻) = 32 + 4 × 16 = 96 g/mol</div>
+<h3>6. Les solutions ioniques</h3>
+<p>Un composé ionique qui se dissout dans l’eau libère ses ions. La solution conduit le courant : c’est un <b>électrolyte</b>.</p>
+<div class="f">NaCl → Na⁺ + Cl⁻<br>CaCl₂ → Ca²⁺ + 2 Cl⁻<br>Na₂SO₄ → 2 Na⁺ + SO₄²⁻<br>Al₂(SO₄)₃ → 2 Al³⁺ + 3 SO₄²⁻</div>
+<h3>7. Tests de reconnaissance</h3>
+<div class="f">Cl⁻ + nitrate d’argent : précipité blanc qui noircit à la lumière<br>SO₄²⁻ + chlorure de baryum : précipité blanc<br>Cu²⁺ + soude : précipité bleu<br>Fe²⁺ + soude : précipité vert<br>Fe³⁺ + soude : précipité rouille</div>
+<h3>Exercices</h3>
+<p><i>Données : O = 16 ; Na = 23 ; S = 32 ; Cl = 35,5.</i></p>
+<p><b>1.</b> Calcule la masse molaire de l’ion sulfate.</p><details><summary>Corrigé</summary>32 + 64 = <b>96 g/mol</b>.</details>
+<p><b>2.</b> Écris la formule du sulfate d’aluminium.</p><details><summary>Corrigé</summary>Il faut 2 Al³⁺ (6+) et 3 SO₄²⁻ (6−) : <b>Al₂(SO₄)₃</b>.</details>
+<p><b>3.</b> On dissout 5,85 g de NaCl. Combien de moles de chaque ion obtient-on ?</p><details><summary>Corrigé</summary>n = 5,85 / 58,5 = 0,1 mol : <b>0,1 mol de Na⁺ et 0,1 mol de Cl⁻</b>.</details>
+<p><b>4.</b> Combien de moles d’ions donnent 0,2 mol de CaCl₂ ?</p><details><summary>Corrigé</summary><b>0,2 mol de Ca²⁺ et 0,4 mol de Cl⁻</b>.</details>
+<p><b>5.</b> On dissout 14,2 g de Na₂SO₄ pour obtenir 500 mL. Calcule les concentrations.</p><details><summary>Corrigé</summary>n = 14,2 / 142 = 0,1 mol ; c = 0,2 mol/L.<br><b>[Na⁺] = 0,4 mol/L ; [SO₄²⁻] = 0,2 mol/L</b>.</details>
+<p><b>6.</b> Une solution contient [Na⁺] = 0,3, [SO₄²⁻] = 0,1 et des ions Cl⁻ (mol/L). Trouve [Cl⁻].</p><details><summary>Corrigé</summary>0,3 = 2 × 0,1 + [Cl⁻], donc <b>[Cl⁻] = 0,1 mol/L</b>.</details>
+<p><b>7.</b> Combien d’ions y a-t-il dans 0,5 mol de Mg²⁺ ?</p><details><summary>Corrigé</summary>N = 0,5 × 6,02 × 10²³ = <b>3,01 × 10²³</b>.</details>
+<h3>Formules à retenir</h3>
+<p><b>Charge</b></p><div class="f">charge d’un ion Xⁿ⁺ = + n e<br>électrons de Xⁿ⁺ = Z − n<br>électrons de Xⁿ⁻ = Z + n<br>q = N × n × e</div>
+<p><b>Mole d’ions</b></p><div class="f">n = m / M<br>m = n M<br>n = N / N<sub>A</sub><br>N = n N<sub>A</sub></div>
+<p><b>Concentrations</b></p><div class="f">c = n / V (soluté apporté)<br>[X] = n(X) / V<br>Pour AₓBᵧ : [A] = x c ; [B] = y c<br>Cm = m / V<br>Cm = c M</div>
+<p><b>Neutralité électrique</b></p><div class="f">Σ charges positives = Σ charges négatives<br>[Na⁺] + 2 [Ca²⁺] = [Cl⁻] + 2 [SO₄²⁻]</div>
+<p><b>Dilution</b></p><div class="f">c₁ V₁ = c₂ V₂</div>
+</template>
+<template id="c5">
+<div class="f"><b>Les grands points</b><br>1. Définition<br>2. Lois de conservation<br>3. Équilibrer<br>4. Bilan en moles<br>5. Réactif limitant<br>6. Types de réactions<br>Exercices et formules</div>
+<h3>1. Qu’est-ce qu’une réaction chimique ?</h3>
+<p>C’est une transformation au cours de laquelle des corps, les <b>réactifs</b>, disparaissent et de nouveaux corps, les <b>produits</b>, apparaissent.</p>
+<div class="f">Réactifs → Produits<br>Exemple : C + O₂ → CO₂</div>
+<p>Indices : un gaz se dégage, une couleur change, un précipité se forme, de la chaleur apparaît. Un changement d’état (glace qui fond) n’est pas une réaction chimique.</p>
+<h3>2. Les lois de conservation</h3><svg viewBox="0 0 340 120" style="width:100%;background:#eef2f8;border-radius:10px;font-size:12px" fill="#14213d" text-anchor="middle"><circle cx="25" cy="30" r="10" fill="#fff" stroke="#14213d"/><circle cx="43" cy="30" r="10" fill="#fff" stroke="#14213d"/><circle cx="25" cy="70" r="10" fill="#fff" stroke="#14213d"/><circle cx="43" cy="70" r="10" fill="#fff" stroke="#14213d"/><circle cx="105" cy="50" r="15" fill="#e05a47" stroke="#14213d"/><circle cx="131" cy="50" r="15" fill="#e05a47" stroke="#14213d"/><text x="73" y="55">+</text><text x="180" y="55" font-size="22">→</text><circle cx="258" cy="38" r="10" fill="#fff" stroke="#14213d"/><circle cx="302" cy="38" r="10" fill="#fff" stroke="#14213d"/><circle cx="280" cy="30" r="15" fill="#e05a47" stroke="#14213d"/><circle cx="258" cy="78" r="10" fill="#fff" stroke="#14213d"/><circle cx="302" cy="78" r="10" fill="#fff" stroke="#14213d"/><circle cx="280" cy="70" r="15" fill="#e05a47" stroke="#14213d"/><text x="170" y="112">2 H₂ + O₂ → 2 H₂O : les atomes se réarrangent</text></svg>
+<div class="f"><b>Loi de Lavoisier</b> : la masse des réactifs consommés est égale à la masse des produits formés.<br>Les <b>éléments</b> et leurs atomes se conservent.<br>La <b>charge électrique</b> se conserve.</div>
+<h3>3. Équilibrer une équation</h3>
+<p>On ajuste les <b>coefficients</b> placés devant les formules. On ne change jamais les formules.</p>
+<p>Exemple : CH₄ + O₂ → CO₂ + H₂O<br>1) Carbone : 1 CO₂.<br>2) Hydrogène : 2 H₂O.<br>3) Oxygène : 4 atomes à droite, donc 2 O₂.</p>
+<div class="f">CH₄ + 2 O₂ → CO₂ + 2 H₂O</div>
+<h3>4. Le bilan en moles</h3>
+<p>Les coefficients donnent les proportions en moles.</p>
+<div class="f">a A + b B → c C + d D<br>n(A)/a = n(B)/b = n(C)/c = n(D)/d<br>(pour les quantités consommées et formées)</div>
+<h3>5. Le réactif limitant</h3>
+<p>C’est le réactif qui disparaît le premier : il arrête la réaction. On compare n(A)/a et n(B)/b : le plus petit désigne le limitant. S’ils sont égaux, le mélange est <b>stœchiométrique</b>.</p>
+<p><b>Tableau d’avancement</b> de 2 H₂ + O₂ → 2 H₂O avec 4 mol de H₂ et 3 mol de O₂ :</p>
+<div class="f">Début : H₂ = 4 ; O₂ = 3 ; H₂O = 0<br>En cours : 4 − 2x ; 3 − x ; 2x<br>Fin (x = 2) : H₂ = 0 ; O₂ = 1 ; H₂O = 4</div>
+<h3>6. Quelques types de réactions</h3>
+<div class="f"><b>Combustion</b> : C + O₂ → CO₂<br><b>Synthèse</b> : Fe + S → FeS<br><b>Décomposition</b> : Cu(OH)₂ → CuO + H₂O<br><b>Précipitation</b> : Ag⁺ + Cl⁻ → AgCl<br><b>Exothermique</b> : dégage de la chaleur ; <b>endothermique</b> : en absorbe.</div>
+<h3>Exercices</h3>
+<p><i>Données : H = 1 ; C = 12 ; O = 16 ; Al = 27 ; S = 32 ; Fe = 56. Gaz aux CNTP : Vm = 22,4 L/mol.</i></p>
+<p><b>1.</b> Équilibre : Al + O₂ → Al₂O₃ ; C₃H₈ + O₂ → CO₂ + H₂O ; Fe₂O₃ + CO → Fe + CO₂.</p><details><summary>Corrigé</summary><b>4 Al + 3 O₂ → 2 Al₂O₃<br>C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O<br>Fe₂O₃ + 3 CO → 2 Fe + 3 CO₂</b></details>
+<p><b>2.</b> On brûle 12 g de carbone. Calcule le volume de O₂ utilisé et la masse de CO₂ formée.</p><details><summary>Corrigé</summary>n = 1 mol : <b>22,4 L</b> de O₂ et <b>44 g</b> de CO₂.</details>
+<p><b>3.</b> On brûle 3,2 g de méthane. Calcule le volume de O₂ et la masse d’eau.</p><details><summary>Corrigé</summary>n = 0,2 mol ; O₂ : 0,4 mol = <b>8,96 L</b>.<br>Eau : 0,4 mol = <b>7,2 g</b>.</details>
+<p><b>4.</b> On chauffe 11,2 g de fer avec 4,8 g de soufre. Trouve le réactif limitant, la masse de FeS et le reste.</p><details><summary>Corrigé</summary>Fe : 0,2 mol ; S : 0,15 mol : <b>le soufre est limitant</b>.<br>FeS : 0,15 × 88 = <b>13,2 g</b>. Fer restant : <b>2,8 g</b>.</details>
+<p><b>5.</b> 2 Al + 6 HCl → 2 AlCl₃ + 3 H₂. Quel volume de H₂ donnent 5,4 g d’aluminium ?</p><details><summary>Corrigé</summary>n(Al) = 0,2 mol ; n(H₂) = 0,3 mol ; V = <b>6,72 L</b>.</details>
+<p><b>6.</b> On attendait 44 g de CO₂ et on en obtient 39,6 g. Calcule le rendement.</p><details><summary>Corrigé</summary>39,6 / 44 × 100 = <b>90 %</b>.</details>
+<h3>Formules à retenir</h3>
+<p><b>Conservation</b></p><div class="f">Σ masses des réactifs consommés = Σ masses des produits formés</div>
+<p><b>Proportions</b></p><div class="f">n(A)/a = n(B)/b = n(C)/c<br>n(C) = c × n(A) / a<br>x max = le plus petit de n(A)/a et n(B)/b</div>
+<p><b>Avancement</b></p><div class="f">réactif : n = n₀ − a x<br>produit : n = n₀ + c x</div>
+<p><b>Quantités de matière</b></p><div class="f">n = m / M<br>n = V / Vm<br>n = N / N<sub>A</sub><br>n = c V</div>
+<p><b>Résultats</b></p><div class="f">m = n M<br>V = n Vm<br>c = n / V</div>
+<p><b>Rendement et pureté (en plus)</b></p><div class="f">rendement = quantité obtenue / quantité théorique × 100<br>pureté = masse pure / masse de l’échantillon × 100</div>
+</template>
+<template id="c6">
+<div class="f"><b>Les grands points</b><br>1. Solution<br>2. Solide ionique et eau<br>3. Les trois étapes<br>4. Équations de dissolution<br>5. Concentrations<br>6. Préparer et diluer<br>Exercices et formules</div>
+<h3>1. Qu’est-ce qu’une solution ?</h3>
+<p>On obtient une <b>solution</b> en dissolvant un <b>soluté</b> dans un <b>solvant</b>. Si le solvant est l’eau, la solution est <b>aqueuse</b>. Le mélange est homogène.</p>
+<h3>2. Le solide ionique et l’eau</h3>
+<p>Un <b>solide ionique</b> (le sel NaCl) est un empilement régulier de cations et d’anions qui s’attirent.</p>
+<p>La molécule d’eau est <b>polaire</b> : le côté de l’oxygène est un peu négatif (δ−), le côté des hydrogènes un peu positif (δ+).</p>
+<h3>3. Les trois étapes de la dissolution</h3>
+<div class="f">1. <b>Dissociation</b> : l’eau sépare les ions du cristal.<br>2. <b>Hydratation</b> : des molécules d’eau entourent chaque ion.<br>3. <b>Dispersion</b> : les ions hydratés se répartissent dans toute la solution.</div><svg viewBox="0 0 340 170" style="width:100%;background:#eef2f8;border-radius:10px;font-size:11px" fill="#14213d" text-anchor="middle"><circle cx="121" cy="70" r="10" fill="#e05a47" stroke="#14213d"/><circle cx="134" cy="52" r="6" fill="#fff" stroke="#14213d"/><circle cx="134" cy="88" r="6" fill="#fff" stroke="#14213d"/><circle cx="85" cy="106" r="10" fill="#e05a47" stroke="#14213d"/><circle cx="103" cy="119" r="6" fill="#fff" stroke="#14213d"/><circle cx="67" cy="119" r="6" fill="#fff" stroke="#14213d"/><circle cx="49" cy="70" r="10" fill="#e05a47" stroke="#14213d"/><circle cx="36" cy="88" r="6" fill="#fff" stroke="#14213d"/><circle cx="36" cy="52" r="6" fill="#fff" stroke="#14213d"/><circle cx="85" cy="34" r="10" fill="#e05a47" stroke="#14213d"/><circle cx="67" cy="21" r="6" fill="#fff" stroke="#14213d"/><circle cx="103" cy="21" r="6" fill="#fff" stroke="#14213d"/><circle cx="85" cy="70" r="20" fill="#f2c29b" stroke="#14213d"/><text x="85" y="74">Na⁺</text><circle cx="291" cy="70" r="6" fill="#fff" stroke="#14213d"/><circle cx="305" cy="70" r="10" fill="#e05a47" stroke="#14213d"/><circle cx="255" cy="106" r="6" fill="#fff" stroke="#14213d"/><circle cx="255" cy="120" r="10" fill="#e05a47" stroke="#14213d"/><circle cx="219" cy="70" r="6" fill="#fff" stroke="#14213d"/><circle cx="205" cy="70" r="10" fill="#e05a47" stroke="#14213d"/><circle cx="255" cy="34" r="6" fill="#fff" stroke="#14213d"/><circle cx="255" cy="20" r="10" fill="#e05a47" stroke="#14213d"/><circle cx="255" cy="70" r="20" fill="#bfe0f7" stroke="#14213d"/><text x="255" y="74">Cl⁻</text><text x="85" y="145">O tourné vers Na⁺</text><text x="255" y="145">H tourné vers Cl⁻</text><text x="170" y="165">Ions hydratés (rouge : O ; blanc : H)</text></svg>
+<p>La dissolution peut chauffer la solution (<b>exothermique</b>, soude) ou la refroidir (<b>endothermique</b>, nitrate d’ammonium). La soude est corrosive : ne pas la manipuler sans le professeur.</p>
+<p>La solution contient des ions mobiles : elle <b>conduit le courant</b>.</p>
+<h3>4. Les équations de dissolution</h3>
+<p>On respecte la conservation des éléments et des charges. « s » signifie solide, « aq » signifie dans l’eau.</p>
+<div class="f">NaCl(s) → Na⁺(aq) + Cl⁻(aq)<br>CuSO₄(s) → Cu²⁺(aq) + SO₄²⁻(aq)<br>CaCl₂(s) → Ca²⁺(aq) + 2 Cl⁻(aq)<br>Al₂(SO₄)₃(s) → 2 Al³⁺(aq) + 3 SO₄²⁻(aq)</div>
+<h3>5. Concentrations et solubilité</h3>
+<div class="f">Concentration molaire : c = n / V (mol/L)<br>Concentration massique : Cm = m / V (g/L)<br>Concentration d’un ion : [X] = n(X) / V</div>
+<p>La <b>solubilité</b> est la masse maximale de soluté que l’on peut dissoudre dans un litre de solution. Au-delà, la solution est <b>saturée</b> et le solide reste au fond.</p>
+<h3>6. Préparer une solution</h3>
+<p><b>Par dissolution :</b><br>1. Peser la masse de solide.<br>2. L’introduire dans une fiole jaugée.<br>3. Ajouter de l’eau distillée aux trois quarts et agiter.<br>4. Compléter jusqu’au trait de jauge et homogénéiser.</p>
+<p><b>Par dilution :</b> on ajoute de l’eau à une solution mère. La quantité de soluté ne change pas.</p>
+<h3>Exercices</h3>
+<p><i>Données : Na = 23 ; Cl = 35,5 ; Ca = 40.</i></p>
+<p><b>1.</b> Écris les équations de dissolution de KCl, Mg(NO₃)₂ et Fe₂(SO₄)₃.</p><details><summary>Corrigé</summary>KCl → K⁺ + Cl⁻<br>Mg(NO₃)₂ → Mg²⁺ + 2 NO₃⁻<br>Fe₂(SO₄)₃ → 2 Fe³⁺ + 3 SO₄²⁻</details>
+<p><b>2.</b> Quelle masse de NaCl faut-il pour 250 mL à 0,2 mol/L ?</p><details><summary>Corrigé</summary>n = 0,05 mol ; m = 0,05 × 58,5 ≈ <b>2,93 g</b>.</details>
+<p><b>3.</b> On dissout 11,1 g de CaCl₂ pour obtenir 500 mL. Calcule c, Cm et les concentrations des ions.</p><details><summary>Corrigé</summary>n = 0,1 mol ; c = <b>0,2 mol/L</b> ; Cm = <b>22,2 g/L</b>.<br>[Ca²⁺] = <b>0,2</b> ; [Cl⁻] = <b>0,4 mol/L</b>.</details>
+<p><b>4.</b> Quel volume d’une solution à 1 mol/L faut-il pour préparer 100 mL à 0,1 mol/L ?</p><details><summary>Corrigé</summary>V = 0,1 × 100 / 1 = <b>10 mL</b>.</details>
+<p><b>5.</b> On mélange 100 mL de NaCl à 0,2 mol/L et 100 mL de CaCl₂ à 0,1 mol/L. Calcule les concentrations des ions.</p><details><summary>Corrigé</summary>[Na⁺] = <b>0,1</b> ; [Ca²⁺] = <b>0,05</b> ; [Cl⁻] = <b>0,2 mol/L</b>.</details>
+<p><b>6.</b> La solubilité de NaCl est d’environ 360 g/L. Peut-on dissoudre 100 g dans 250 mL ?</p><details><summary>Corrigé</summary>Environ 90 g au maximum : <b>non</b>, environ 10 g restent au fond.</details>
+<h3>Formules à retenir</h3>
+<p><b>Concentration molaire</b></p><div class="f">c = n / V<br>n = c V<br>V = n / c<br>c = m / (M V)<br>m = c M V</div>
+<p><b>Concentration massique</b></p><div class="f">Cm = m / V<br>m = Cm V<br>Cm = c M<br>c = Cm / M</div>
+<p><b>Ions (pour AₓBᵧ)</b></p><div class="f">AₓBᵧ → x A + y B<br>[A] = x c<br>[B] = y c<br>n(A) = x n</div>
+<p><b>Dilution</b></p><div class="f">c₁ V₁ = c₂ V₂<br>V₁ = c₂ V₂ / c₁<br>F = c₁ / c₂ = V₂ / V₁<br>eau ajoutée = V₂ − V₁</div>
+<p><b>Mélange</b></p><div class="f">[X] = (n₁ + n₂) / (V₁ + V₂)</div>
+<p><b>Électroneutralité</b></p><div class="f">Σ (charge × concentration) des cations = Σ des anions</div>
+<p><b>Volumes</b></p><div class="f">1 L = 1000 mL = 1 dm³<br>1 mL = 1 cm³</div>
+</template>
 <script>
-const classes = ["Seconde C","Première C","Première D","Terminale C","Terminale D"];
-const matieres = ["Mathématiques","Physique-Chimie","SVT","Français","Anglais","Histoire-Géographie","Philosophie"];
+const classes = ["Seconde C"];
+const matieres = ["SVT","Physique","Chimie","Anglais"];
+// Pour ajouter un cours : créer un <template> puis l'inscrire ici
+const cours = {
+  "Seconde C|Mathématiques": [["Chapitre 1 : Calculs dans ℝ","ch1"]],
+  "Seconde C|Anglais": [["Chapter 1 : Cellular Phones","en1"],["Chapter 2 : Self-Medication","en2"],["Chapter 3 : The Peril of Plastic Bags","en3"],["Chapter 4 : Smuggling","en4"],["Chapter 5 : Child’s Rights and Duties","en5"],["Chapter 7 : Smoking, Drugs and Violence","en7"],["Technology","entech"]],
+  "Seconde C|Chimie": [["Chapitre 1 : Le cuivre, un élément chimique","c1"],["Chapitre 2 : L’atome et la mole d’atomes","c2"],["Chapitre 3 : La molécule et la mole de molécules","c3"],["Chapitre 4 : Les ions et la mole d’ions","c4"],["Chapitre 5 : La réaction chimique","c5"],["Chapitre 6 : La mise en solution des composés ioniques","c6"]],
+  "Seconde C|Physique": [["Mécanique, chapitre 1 : Les mouvements","p1"],["Mécanique, chapitre 2 : Les forces","p2"],["Mécanique : Équilibre d’un solide soumis à des forces","p3"],["Mécanique, chapitre 3 : Solide mobile autour d’un axe fixe","p4"],["Électricité, chapitre 1 : Le courant et son intensité","el1"],["Électricité, chapitre 2 : La tension électrique","el2"]],
+  "Seconde C|SVT": [["Chapitre 1 : Généralités","svt1"],["Chapitre 2 : Les facteurs écologiques","svt2"],["Chapitre 3 : Les communautés biologiques","svt3"]]
+};
 const zone = document.getElementById("zone");
 
 function bouton(texte, action, style){
@@ -30,6 +887,7 @@ function bouton(texte, action, style){
 }
 function titre(texte){
   zone.innerHTML = "";
+  window.scrollTo(0,0);
   const h = document.createElement("h2");
   h.textContent = texte;
   zone.appendChild(h);
@@ -45,10 +903,19 @@ function voirClasse(c){
 }
 function voirMatiere(c, m){
   titre(m + " - " + c);
-  const p = document.createElement("p");
-  p.textContent = "Les cours arrivent bientôt.";
-  zone.appendChild(p);
+  const liste = cours[c + "|" + m] || [];
+  liste.forEach(x => bouton(x[0], () => voirCours(c, m, x[0], x[1])));
+  if(!liste.length){
+    const p = document.createElement("p");
+    p.textContent = "Les cours arrivent bientôt.";
+    zone.appendChild(p);
+  }
   bouton("Retour", () => voirClasse(c), "retour");
+}
+function voirCours(c, m, nom, id){
+  titre(nom);
+  zone.appendChild(document.getElementById(id).content.cloneNode(true));
+  bouton("Retour", () => voirMatiere(c, m), "retour");
 }
 accueil();
 </script>
